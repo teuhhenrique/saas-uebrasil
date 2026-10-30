@@ -13,8 +13,19 @@ saas-uebrasil/
 ├── docs/
 │   ├── 02_documento_de_produto.md   O que construir, para quem e em que ordem
 │   ├── 03_roteiro_de_sprints.md     As 8 sprints do MVP, com pedido e teste de cada uma
-│   └── progresso.md                 Diário do projeto: entregas, decisões e pendências
-└── dados_tse/                       (criar na Sprint 2) Arquivos brutos do TSE — fora do git
+│   ├── 04_base_de_conhecimento.md   Formatos da urna, conta de cadeiras, fórmulas e limites
+│   ├── 05_fontes_de_dados.md        O que já temos em seed/ e o que baixar do TSE
+│   ├── progresso.md                 Diário do projeto: entregas, decisões e pendências
+│   └── dados/
+│       └── iracemapolis_consolidado.md  Análise completa de Iracemápolis (2024 e 2026)
+├── seed/
+│   ├── iracemapolis/                CSVs de carga inicial e de teste (cidade piloto)
+│   └── referencia/                  Tabelas de apoio (federações)
+├── scripts/
+│   └── extrair_seed_do_consolidado.py  Regera os CSVs a partir do documento consolidado
+├── prototipo/
+│   └── painel_v3.html               Painel estático anterior: referência de telas
+└── dados_tse/                       (criar quando precisar) Arquivos brutos do TSE — fora do git
 ```
 
 O código do app (Next.js) e a esteira de dados (Python) serão criados pelo agente a partir da Sprint 1.
@@ -26,7 +37,7 @@ Next.js + TypeScript + Tailwind · Supabase (Postgres, Auth, RLS) · Vercel · A
 ## Antes de começar (uma vez)
 
 1. Crie as contas no **Supabase** e na **Vercel** (o pagamento via Asaas fica para a Sprint 7).
-2. Separe os arquivos do TSE de Iracemápolis, a cidade de teste: votação por seção de 2024 (vereador e prefeito) e perfil do eleitorado por seção.
+2. Os dados de Iracemápolis já estão em `seed/iracemapolis/`. Para outras cidades, veja `docs/05_fontes_de_dados.md`.
 3. Abra o Claude Code dentro deste repositório.
 
 ## Prompts para o Claude Code

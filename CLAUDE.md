@@ -14,7 +14,10 @@ Diferencial que nunca pode se perder: **o app já começa com a cidade inteira m
 - `docs/02_documento_de_produto.md` — o que construir, para quem, em que ordem.
 - `docs/03_roteiro_de_sprints.md` — a sequência de entregas e os pedidos de cada sprint.
 - `docs/progresso.md` — registro do que já foi entregue em cada sprint e das decisões tomadas. Leia no início e atualize ao fim de cada sprint.
-- Memória do projeto "Análise de UE" (no Claude, fora deste repositório) — como os dados de urna foram decodificados e validados (BU, RDV, log), conta de cadeiras de 2024, métricas do painel.
+- `docs/04_base_de_conhecimento.md` — formatos da urna, conta de cadeiras, fórmulas das métricas, limites de método e números de controle. **Leia antes de qualquer cálculo eleitoral.**
+- `docs/05_fontes_de_dados.md` — o que já está em `seed/` e o que precisa ser baixado do TSE.
+- `docs/dados/iracemapolis_consolidado.md` — análise completa de Iracemápolis (2024 e 2026).
+- `seed/iracemapolis/` — CSVs de carga inicial e de teste. `prototipo/painel_v3.html` — referência de telas (não use os números dele).
 
 Se algo nestes documentos estiver em conflito, pergunte ao Matheus antes de decidir.
 
@@ -24,7 +27,7 @@ Use esta stack, salvo motivo forte (e explique o motivo antes de trocar):
 - **Banco, login e arquivos:** Supabase (Postgres, Auth, Storage) com **Row Level Security** em todas as tabelas.
 - **Hospedagem:** Vercel (app) + Supabase (dados).
 - **Pagamentos:** Asaas (Pix, boleto e cartão no Brasil). Stripe só se houver motivo.
-- **Esteira de dados do TSE:** Python (pandas), reaproveitando a lógica dos scripts já existentes (`analisar_urnas.py`, `processar_municipal_2024.py`, `calcular_cadeiras.py`, `calcular_abstencao.py`, `perfil_por_secao.py`). A esteira grava tabelas prontas no Postgres; o app só lê.
+- **Esteira de dados do TSE:** Python (pandas), seguindo as regras de `docs/04_base_de_conhecimento.md` (os scripts originais da análise não estão no repositório). A esteira grava tabelas prontas no Postgres; o app só lê. Para Iracemápolis, a carga inicial vem de `seed/iracemapolis/`.
 - **Testes:** Vitest para lógica, Playwright para fluxos principais.
 - **IA dentro do app (fases futuras):** API da Anthropic, chamada só do servidor.
 
@@ -37,7 +40,8 @@ Use esta stack, salvo motivo forte (e explique o motivo antes de trocar):
 6. **Mobile primeiro.** Candidato e cabo eleitoral usam o celular na rua. Tudo precisa funcionar em 390 px.
 7. **Português do Brasil** em toda a interface, datas no formato brasileiro, valores em R$.
 8. **Sem dependência desnecessária.** Antes de adicionar uma biblioteca, diga por quê.
-9. **Toda conta eleitoral tem teste** com os números de Iracemápolis 2024 (QE 1.208; resultado PL 3, PP 2, MDB 2, PODEMOS 1, PSD 1, REPUBLICANOS 1, FE BRASIL 1). Se o teste quebrar, a conta está errada.
+9. **Toda conta eleitoral tem teste** com os números de Iracemápolis 2024 (QE 1.208; resultado oficial PL 3, PP 2, MDB 2, PODEMOS 1, PSD 1, REPUBLICANOS 1, FE BRASIL 1). Atenção à divergência da UNIÃO descrita em `docs/04_base_de_conhecimento.md`, seção 4: não "ajuste" a fórmula para forçar o resultado; trate o caso como pendência até a ata ser conferida.
+10. **Federação é unidade de disputa.** Partidos federados somam votos na conta de cadeiras. Ignorar isso já causou erro neste projeto.
 
 ## 6. Regras legais e éticas (não negociáveis)
 - **LGPD:** o MVP **não guarda dado pessoal de eleitor**. Opinião política é dado sensível (LGPD, art. 11). Qualquer funcionalidade que cadastre eleitores (CRM) só entra depois de revisão jurídica e com consentimento, registro de finalidade e exclusão a pedido.

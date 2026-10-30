@@ -7,7 +7,7 @@ Cada sprint dura cerca de 2 semanas. Ao começar uma sprint, cole o pedido indic
 2. Crie as contas: GitHub, Supabase, Vercel. Pagamento (Asaas) fica para a sprint 7.
 3. Crie um repositório vazio no GitHub (privado).
 4. ~~Organizar o repositório~~ (feito: `CLAUDE.md` na raiz, documentos em `docs/`).
-5. Separe os dados de Iracemápolis que serão a cidade de teste: votação por seção 2024 (vereador e prefeito), perfil do eleitorado por seção, e os CSVs já gerados no projeto.
+5. ~~Dados de Iracemápolis~~ (feito: CSVs em `seed/iracemapolis/`). Para a esteira genérica, baixe os arquivos do TSE listados em `docs/05_fontes_de_dados.md`.
 
 ## Sprint 1 — Fundação
 **Entrega:** app no ar com login, organizações, papéis e convites.
@@ -17,7 +17,7 @@ Cada sprint dura cerca de 2 semanas. Ao começar uma sprint, cole o pedido indic
 
 ## Sprint 2 — Esteira de dados
 **Entrega:** Iracemápolis carregada no banco.
-> Pedido: "Crie a esteira em Python que lê os arquivos do TSE de um município, valida e grava municipios, locais_votacao, secoes, resultados_secao, perfil_secao e metricas_secao. Use Iracemápolis como teste. Inclua um relatório de validação (somas batendo) e um comando único para ativar uma nova cidade."
+> Pedido: "Crie a esteira em Python que lê os arquivos do TSE de um município, valida e grava municipios, locais_votacao, secoes, resultados_secao, perfil_secao e metricas_secao. Primeiro carregue Iracemápolis a partir de seed/iracemapolis/ e confira os números de controle de docs/04_base_de_conhecimento.md. Depois faça a leitura direta dos arquivos do TSE (docs/05_fontes_de_dados.md) e prove que ela gera os mesmos números. Inclua um relatório de validação e um comando único para ativar uma nova cidade."
 
 **Teste você:** conferir no painel do Supabase se aparecem 60 seções e 8 locais, e se os totais de 2024 batem (13.291 votos válidos de vereador).
 
