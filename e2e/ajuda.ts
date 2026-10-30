@@ -1,0 +1,30 @@
+import { expect, type Page } from '@playwright/test';
+
+let n = 0;
+export function emailNovo(nome: string, projeto: string) {
+  n += 1;
+  return `${nome}.${projeto}.${Date.now()}.${n}@teste.local`;
+}
+
+export async function criarConta(page: Page, nome: string, email: string, proximo?: string) {
+  await page.goto(`/entrar?modo=cadastro${proximo ? `&proximo=${encodeURIComponent(proximo)}` : ''}`);
+  await page.getByLabel('Seu nome').fill(nome);
+  await page.getByLabel('E-mail', { exact: true }).fill(email);
+  await page.getByLabel(/Senha/).fill('senha-forte-123');
+  await page.getByRole('checkbox').check();
+  await page.getByRole('button', { name: 'Criar conta' }).click();
+}
+
+export async function criarOrganizacao(page: Page, nome: string, partido: string) {
+  await page.goto('/inicio');
+  await page.getByLabel('Nome', { exact: true }).fill(nome);
+  await page.getByLabel('Partido (sigla)').fill(partido);
+  await page.getByRole('button', { name: 'Criar' }).click();
+  await expect(page.getByRole('heading', { name: nome })).toBeVisible();
+  return page.url().split('/org/')[1].split('/')[0];
+}
+
+export async function sair(page: Page) {
+  await page.getByRole('button', { name: 'Sair' }).click();
+  await expect(page.getByRole('link', { name: 'Entrar' })).toBeVisible();
+}
