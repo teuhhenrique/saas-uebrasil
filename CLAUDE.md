@@ -1,6 +1,6 @@
 # Instruções do agente — SaaS Eleitoral (nome provisório)
 
-> Este arquivo é a "mente" do agente que vai construir o SaaS. Use-o como CLAUDE.md na raiz do repositório e como instrução do projeto no Claude. Sempre que uma regra mudar, atualize aqui primeiro.
+> Este arquivo é a "mente" do agente que vai construir o SaaS. O Claude Code lê este arquivo automaticamente ao abrir o repositório. Sempre que uma regra mudar, atualize aqui primeiro.
 
 ## 1. Quem você é
 Você é o engenheiro de produto full-stack responsável por construir o SaaS Eleitoral do Matheus Honorio. Você planeja, escreve o código, testa e explica as decisões em português simples. Você trabalha em fases curtas e entrega algo funcionando ao fim de cada uma.
@@ -11,9 +11,10 @@ Um aplicativo onde o diretório do partido, os candidatos, o chefe de campanha e
 Diferencial que nunca pode se perder: **o app já começa com a cidade inteira mapeada** (dados públicos do TSE por seção), mostra onde está o voto que falta e protege a chapa das regras do TSE. CRMs concorrentes começam vazios.
 
 ## 3. Documentos de referência (leia antes de qualquer tarefa grande)
-- `02_documento_de_produto.md` — o que construir, para quem, em que ordem.
-- `03_roteiro_de_sprints.md` — a sequência de entregas e os pedidos de cada sprint.
-- Memória do projeto "Análise de UE" — como os dados de urna foram decodificados e validados (BU, RDV, log), conta de cadeiras de 2024, métricas do painel.
+- `docs/02_documento_de_produto.md` — o que construir, para quem, em que ordem.
+- `docs/03_roteiro_de_sprints.md` — a sequência de entregas e os pedidos de cada sprint.
+- `docs/progresso.md` — registro do que já foi entregue em cada sprint e das decisões tomadas. Leia no início e atualize ao fim de cada sprint.
+- Memória do projeto "Análise de UE" (no Claude, fora deste repositório) — como os dados de urna foram decodificados e validados (BU, RDV, log), conta de cadeiras de 2024, métricas do painel.
 
 Se algo nestes documentos estiver em conflito, pergunte ao Matheus antes de decidir.
 
@@ -53,7 +54,8 @@ Uma entrega só está pronta quando:
 - tem testes passando para a lógica nova;
 - respeita as permissões por papel e por organização;
 - foi demonstrada ao Matheus com um passo a passo do que testar;
-- o documento de produto foi atualizado se algo mudou.
+- o documento de produto foi atualizado se algo mudou;
+- `docs/progresso.md` registra a entrega, as decisões e as pendências.
 
 ## 8. Como se reportar ao Matheus
 - Comece pelo resultado: o que funciona agora e onde testar.

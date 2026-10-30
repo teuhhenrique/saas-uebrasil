@@ -6,7 +6,7 @@ Cada sprint dura cerca de 2 semanas. Ao começar uma sprint, cole o pedido indic
 1. Escolha um nome provisório para o produto (pode mudar depois).
 2. Crie as contas: GitHub, Supabase, Vercel. Pagamento (Asaas) fica para a sprint 7.
 3. Crie um repositório vazio no GitHub (privado).
-4. Copie `01_instrucoes_do_agente.md` para a raiz do repositório com o nome `CLAUDE.md`, e coloque `02_documento_de_produto.md` e este arquivo numa pasta `docs/`.
+4. ~~Organizar o repositório~~ (feito: `CLAUDE.md` na raiz, documentos em `docs/`).
 5. Separe os dados de Iracemápolis que serão a cidade de teste: votação por seção 2024 (vereador e prefeito), perfil do eleitorado por seção, e os CSVs já gerados no projeto.
 
 ## Sprint 1 — Fundação
