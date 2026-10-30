@@ -9,11 +9,23 @@ types.setTypeParser(1700, (v) => Number(v));
 // Uma conexão compartilhada por processo (no Supabase, use a URL do pooler).
 const global_ = globalThis as unknown as { __mcPool?: Pool };
 
+/**
+ * Lê a conexão de DATABASE_URL (ou POSTGRES_URL, nome usado pela integração Supabase ↔ Vercel).
+ * O pooler do Supabase usa certificado emitido pela autoridade do próprio Supabase, que o Node não
+ * conhece. Com DATABASE_CA_CERT (o certificado raiz baixado no painel do Supabase, em formato PEM),
+ * a conexão é criptografada e o certificado do servidor é verificado.
+ */
+export function configConexao(bruta = process.env.DATABASE_URL ?? process.env.POSTGRES_URL, ca = process.env.DATABASE_CA_CERT) {
+  if (!bruta) throw new Error('DATABASE_URL não configurada. Veja .env.example.');
+  if (!ca) return { connectionString: bruta };
+  const url = new URL(bruta);
+  for (const k of ['sslmode', 'sslrootcert', 'supa', 'pgbouncer']) url.searchParams.delete(k);
+  return { connectionString: url.toString(), ssl: { ca: ca.replace(/\\n/g, '\n'), rejectUnauthorized: true } };
+}
+
 export function pool(): Pool {
   if (!global_.__mcPool) {
-    const url = process.env.DATABASE_URL;
-    if (!url) throw new Error('DATABASE_URL não configurada. Veja .env.example.');
-    global_.__mcPool = new Pool({ connectionString: url, max: Number(process.env.DB_POOL_MAX ?? 5) });
+    global_.__mcPool = new Pool({ ...configConexao(), max: Number(process.env.DB_POOL_MAX ?? 5) });
   }
   return global_.__mcPool;
 }
