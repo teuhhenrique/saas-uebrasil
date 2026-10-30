@@ -2,7 +2,7 @@
 
 App de inteligência e gestão eleitoral para diretórios municipais e candidatos a vereador. O app já começa com a cidade inteira mapeada a partir dos dados públicos do TSE por seção eleitoral, mostra onde está o voto que falta, organiza a equipe da campanha e protege a chapa das regras eleitorais.
 
-> Status: planejamento concluído. Próxima etapa: **Sprint 1 — Fundação**.
+> Status: Sprints 1 a 6 concluídas (fundação, esteira de dados, mapa, cadeiras, tarefas e agenda, painel da chapa). Próxima: **Sprint 7 — Cobrança e entrada**. Nome provisório: **Mapa da Chapa**.
 
 ## Estrutura do repositório
 
@@ -28,7 +28,80 @@ saas-uebrasil/
 └── dados_tse/                       (criar quando precisar) Arquivos brutos do TSE — fora do git
 ```
 
-O código do app (Next.js) e a esteira de dados (Python) serão criados pelo agente a partir da Sprint 1.
+Código:
+
+```
+app/                 Telas (Next.js App Router): entrar, início, convite e /org/[id]/{mapa,cadeiras,chapa,tarefas,agenda,equipe}
+components/          Componentes de tela (mapa, simulador, chapa, tarefas)
+lib/eleitoral/       Contas puras e testadas: cadeiras, território/veredito, agenda, chapa
+lib/dados/           Consultas ao banco, sempre "como o usuário" (RLS)
+lib/auth/            Login: modo local (desenvolvimento) ou Supabase Auth (produção)
+supabase/migrations/ Banco: tabelas, funções e políticas de RLS
+esteira/             Esteira de dados do TSE em Python (ler → validar → métricas → gravar)
+tests/               Vitest: contas eleitorais e isolamento entre organizações
+e2e/                 Playwright: fluxos principais em 390 px e no computador
+```
+
+## Rodar no seu computador
+
+Requisitos: Node 22, Python 3.11+ e Postgres 16 rodando localmente (usuário `postgres`, senha `postgres`).
+
+```bash
+npm install
+```
+
+```bash
+pip install -r esteira/requirements.txt
+```
+
+```bash
+cp .env.example .env.local
+```
+
+Preencha no `.env.local`: `DATABASE_URL=postgres://postgres:postgres@localhost:5432/mapa_da_chapa`, `AUTH_MODE=local` e um `SESSAO_SEGREDO` (gere com `openssl rand -hex 32`). Depois:
+
+```bash
+npm run db:local
+```
+
+```bash
+DATABASE_URL=postgres://postgres:postgres@localhost:5432/mapa_da_chapa npm run esteira:iracemapolis
+```
+
+```bash
+npm run demo
+```
+
+```bash
+npm run dev
+```
+
+Abra http://localhost:3000 e entre com `demo@mapadachapa.local` / `demonstracao123`, ou crie uma conta nova.
+
+### Testes
+
+```bash
+npm test
+```
+
+```bash
+npm run test:esteira
+```
+
+```bash
+npm run build && npm run test:e2e
+```
+
+## Publicar (Supabase + Vercel)
+
+1. No Supabase, crie o projeto e copie a connection string do **Transaction pooler** (porta 6543).
+2. Aplique as migrações (sem `--simular-supabase`; lá o schema `auth` já existe):
+   `DATABASE_URL="<connection string>" npm run db:migrate`
+3. Carregue a cidade: `DATABASE_URL="<connection string>" npm run esteira:iracemapolis`.
+4. Na Vercel, importe o repositório e configure as variáveis: `DATABASE_URL` (pooler), `AUTH_MODE=supabase`, `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Project Settings → API).
+5. No Supabase Auth, cadastre a URL do site e `https://<seu-domínio>/auth/confirmar` como URL de redirecionamento.
+
+O login pelo Supabase foi escrito, mas ainda não foi testado com um projeto real: teste o cadastro e o login logo depois de publicar.
 
 ## Stack
 

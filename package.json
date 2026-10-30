@@ -12,7 +12,8 @@
     "db:local": "bash scripts/db_local.sh",
     "db:migrate": "node scripts/migrar.mjs",
     "test:esteira": "python3 -m unittest discover -s esteira/testes -t .",
-    "esteira:iracemapolis": "python3 -m esteira.ativar --municipio 65293 --fonte seed --pasta seed/iracemapolis"
+    "esteira:iracemapolis": "python3 -m esteira.ativar --municipio 65293 --fonte seed --pasta seed/iracemapolis",
+    "demo": "node scripts/demo.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",

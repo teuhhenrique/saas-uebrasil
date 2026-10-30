@@ -3,7 +3,7 @@
 Registro vivo do projeto. O agente atualiza este arquivo ao fim de cada sprint.
 
 ## Situação atual
-- **Sprint atual:** Sprints 1 a 6 em execução numa sessão contínua (autorizado pelo Matheus em 30/10/2026)
+- **Sprint atual:** Sprints 1 a 6 concluídas em 30/10/2026. Próxima: Sprint 7 — Cobrança e entrada (depende de CNPJ e conta no Asaas).
 - **Cidade de teste:** Iracemápolis-SP (código TSE 65293, 11 cadeiras)
 - **Piloto comercial:** PSB de Iracemápolis
 
@@ -71,6 +71,18 @@ Registro vivo do projeto. O agente atualiza este arquivo ao fim de cada sprint.
   - `FormAcao` não apaga mais o que foi digitado quando o envio dá erro (o React 19 apagava sempre).
 - Pendências: lembretes por e-mail ou notificação de tarefa vencendo (fora do pedido da sprint).
 
+### Sprint 6 — Painel da chapa (30/10/2026)
+- Entregue: aba **Chapa** com pré-candidatos (nome, gênero, meta de votos, campanha, conta no app e território escolhido seção por seção), metas somadas contra a meta de votos (quociente × meta de cadeiras), **semáforo** por seção (coberto, fraco ou vazio), **quem divide território** (sobreposição), **cota de gênero** (mínimo de 30% de cada gênero, fração para cima), **vagas abertas** (limite de cadeiras + 1) e **banco de talentos** (candidatos de 2024 sem mandato com z > 2,6). O candidato vê só a própria meta, e a agenda dele passa a sugerir locais dentro do território.
+- Banco: migração `20261030000400_chapa.sql`. O presidente vê a chapa inteira, o chefe só a sua campanha e o candidato só o próprio registro; só presidente e chefe editam metas.
+- Testes: `tests/chapa.test.ts` (8 casos, inclusive 12 pré-candidatos com só 3 mulheres), `tests/rls_chapa.test.ts` (5) e `e2e/chapa.spec.ts`.
+- Como testar: `npm run demo` cria a conta `demo@mapadachapa.local` (senha `demonstracao123`) com o PSB de Iracemápolis, 2 campanhas, 12 pré-candidatos fictícios e tarefas. Em Chapa aparecem o semáforo e o alerta "Faltam 1 mulher(es)".
+- Decisões tomadas:
+  - Semáforo: a meta de cada pré-candidato é dividida pelas seções do território dele, proporcional ao comparecimento da última eleição. Cada seção é comparada com o seu peso nos votos necessários. Vazio = ninguém trabalha ali; fraco = abaixo do peso; coberto = no peso ou acima.
+  - Sobreposição alta = 50% ou mais do território do menor dos dois.
+  - Meta de votos da chapa = quociente da última municipal × meta de cadeiras (editável pelo presidente). É uma aproximação: o quociente de 2028 depende do comparecimento de 2028.
+  - O banco de talentos mostra candidatos de qualquer partido, porque serve para recrutamento.
+- Pendências: confirmar com advogado eleitoral as regras de 2028 para a cota (percentual e arredondamento) e para o número máximo de candidatos.
+
 <!-- Modelo para cada sprint:
 ### Sprint N — Nome (dd/mm/aaaa)
 - Entregue:
@@ -90,8 +102,10 @@ Registro vivo do projeto. O agente atualiza este arquivo ao fim de cada sprint.
 - Coordenadas dos locais de votação.
 
 ## Pendências que dependem do Matheus
-- Escolher o nome do produto (repositório usa "saas-uebrasil").
-- Criar contas no Supabase e na Vercel.
+- Nome provisório escolhido: **Mapa da Chapa** (troca em `lib/config.ts`).
+- Criar o projeto no Supabase e na Vercel e seguir o passo a passo do README ("Publicar"). O login pelo Supabase (`AUTH_MODE=supabase`) foi escrito, mas não testado.
+- Baixar os arquivos reais do TSE de Iracemápolis para `dados_tse/` e rodar a esteira com `--fonte tse`, para comparar com o relatório do seed.
+- Confirmar no TSE os partidos de número 14 (MISSÃO) e 35 (DEMOCRATA) em 2026.
 - Os scripts originais da análise não estão no repositório. Se tiver cópia, coloque em `scripts_referencia/`; senão, a esteira é reescrita a partir de `docs/04_base_de_conhecimento.md`.
 - Conferir na ata da apuração de 2024 o QE e os votos válidos oficiais (divergência da UNIÃO).
 - Confirmar se o PSB estará federado em 2028 (muda a meta da chapa).
