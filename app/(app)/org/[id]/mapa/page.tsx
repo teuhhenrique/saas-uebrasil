@@ -41,7 +41,13 @@ export default async function PaginaMapa({ params }: { params: Promise<{ id: str
       {org.papel === 'equipe' && (
         <p className="aviso">Você vê só as seções ligadas às suas tarefas.</p>
       )}
-      <MapaCidade dados={dados} partido={org.partido} usaGeral={usaGeral} tarefasPorSecao={tarefas} />
+      <MapaCidade
+        dados={dados}
+        partido={org.partido}
+        usaGeral={usaGeral}
+        tarefasPorSecao={tarefas}
+        linkTarefas={pode(org.papel, 'criar_tarefas') ? `/org/${id}/tarefas` : undefined}
+      />
     </div>
   );
 }

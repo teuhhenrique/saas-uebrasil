@@ -60,6 +60,17 @@ Registro vivo do projeto. O agente atualiza este arquivo ao fim de cada sprint.
   - "Faltam para +1" refaz a conta inteira (os votos novos aumentam os válidos e o QE). O PODE fica a 39 votos, igual à análise. Para o PL dá 847, contra 899 na análise, que manteve o resto fixo.
 - Pendências: conferir a ata de 2024 (QE e válidos oficiais); regra das sobras para 2028 com advogado eleitoral.
 
+### Sprint 5 — Tarefas e agenda (30/10/2026)
+- Entregue: aba **Tarefas** (responsável, prazo, prioridade, status, recorrência diária/semanal/mensal, ligação com seção ou local, tarefa do diretório compartilhada com as campanhas da chapa; filtros Minhas, Abertas, Atrasadas e Concluídas). As tarefas abertas aparecem como marcador na seção do mapa, e a ficha da região tem o botão "Criar tarefa aqui". A aba **Agenda** mostra as tarefas da semana, o **roteiro sugerido** (um local por dia, pelas seções de maior score) com o botão "Virar tarefa minha" e o **registro de visitas** (só local, data, quem foi e observação).
+- Banco: migração `20261030000300_tarefas.sql`. A próxima ocorrência de uma tarefa recorrente nasce no banco quando ela é concluída, uma única vez. A equipe de rua só muda o andamento das próprias tarefas e passa a ver no mapa só as seções delas. A observação da visita recusa CPF e telefone.
+- Testes: `tests/rls_tarefas.test.ts` (13 casos), `tests/agenda.test.ts` (5) e `e2e/tarefas.spec.ts` (tarefa semanal na seção 103 vista no mapa e na agenda do candidato, conclusão gerando a próxima e visita com telefone recusada).
+- Como testar: como presidente, Tarefas → nova tarefa "toda semana" para o candidato na Seção 103. Entrar como o candidato: o mapa mostra o marcador na 103 e a Agenda lista a tarefa. Ao concluir, ela reaparece na semana seguinte.
+- Decisões tomadas:
+  - Quem vê o quê: presidente, chefe e candidato veem todas as tarefas da organização; prestador e equipe só as que são deles ou que criaram. Candidato só atribui a si ou à equipe.
+  - Roteiro: um local por dia, as 3 seções de maior score; seção visitada nos 7 dias anteriores vale metade; na semana atual começa hoje. Para o candidato, fica dentro do território dele (Sprint 6).
+  - `FormAcao` não apaga mais o que foi digitado quando o envio dá erro (o React 19 apagava sempre).
+- Pendências: lembretes por e-mail ou notificação de tarefa vencendo (fora do pedido da sprint).
+
 <!-- Modelo para cada sprint:
 ### Sprint N — Nome (dd/mm/aaaa)
 - Entregue:

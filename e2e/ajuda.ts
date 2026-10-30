@@ -29,3 +29,12 @@ export async function sair(page: Page) {
   await page.getByRole('button', { name: 'Sair' }).click();
   await expect(page.getByRole('link', { name: 'Entrar' })).toBeVisible();
 }
+
+export async function tokenDoConvite(page: Page): Promise<string> {
+  const token = await page.evaluate(async () => {
+    const html = await (await fetch(location.href)).text();
+    return html.match(/\/convite\/([0-9a-f]{48})/)?.[1] ?? null;
+  });
+  if (!token) throw new Error('token do convite não encontrado');
+  return token;
+}

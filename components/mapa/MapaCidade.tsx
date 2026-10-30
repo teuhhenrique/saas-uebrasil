@@ -23,11 +23,14 @@ export function MapaCidade({
   partido,
   usaGeral,
   tarefasPorSecao = {},
+  linkTarefas,
 }: {
   dados: DadosMapa;
   partido: string;
   usaGeral: boolean;
   tarefasPorSecao?: Record<number, number>;
+  /** Caminho da página de tarefas, quando o usuário pode criar tarefas. */
+  linkTarefas?: string;
 }) {
   const S = dados.secoes;
   const P = siglaExibicao(partido);
@@ -256,6 +259,13 @@ export function MapaCidade({
           cidade={cidade}
           partido={P}
           usaGeral={usaGeral}
+          linkTarefa={
+            linkTarefas && sel.size === 1
+              ? `${linkTarefas}?lugar=s:${S[idxRegiao[0]].id}`
+              : linkTarefas && localUnico
+                ? `${linkTarefas}?lugar=l:${localUnico.codigo}`
+                : undefined
+          }
         />
       </div>
 
@@ -302,7 +312,9 @@ function FichaRegiao({
   cidade,
   partido,
   usaGeral,
+  linkTarefa,
 }: {
+  linkTarefa?: string;
   titulo: string;
   secoes: number[];
   selecionadas: Set<number>;
@@ -360,6 +372,11 @@ function FichaRegiao({
         </div>
       ) : (
         <p className="mb-3 text-sm text-apagado">Toque nas seções (ou no nome de um local) para montar uma região e ver o veredito.</p>
+      )}
+      {linkTarefa && (
+        <a href={linkTarefa} className="botao-secundario mb-3 w-full">
+          Criar tarefa aqui
+        </a>
       )}
 
       {usaGeral ? (
