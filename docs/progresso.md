@@ -95,7 +95,12 @@ Registro vivo do projeto. O agente atualiza este arquivo ao fim de cada sprint.
 - Projeto `pkidoeibabarsivnwppx` (https://pkidoeibabarsivnwppx.supabase.co). As 5 migrações de `supabase/migrations/` foram aplicadas pelo conector do Supabase e registradas em `public._migracoes`, então `npm run db:migrate` não refaz nada.
 - 23 tabelas, todas com RLS. O gatilho que cria o perfil no cadastro foi testado no Supabase (transação desfeita).
 - `20261030000500_endurecer_funcoes.sql`: o alerta de segurança do Supabase apontou funções internas chamáveis por visitantes pela API pública. Visitantes sem login e as funções de gatilho foram bloqueados. Sobram 14 avisos "usuário logado pode executar"; são intencionais, porque as políticas de RLS e o app precisam dessas funções.
-- **Falta carregar Iracemápolis** (a esteira precisa da connection string do banco). Enquanto isso o app abre, mas não mostra município.
+- Iracemápolis carregada em 30/10/2026 pela rota `/api/admin/carregar-cidade` (SQL gerado pela esteira em `db/seed/65293.sql`): 60 seções, 8 locais, 11.764 linhas de resultado, 779 candidatos e 13.291 válidos de vereador, conferidos no Supabase.
+
+## App publicado (30/10/2026)
+- https://saas-uebrasil.vercel.app (Vercel, projeto `saas-uebrasil`, região iad1). O deploy de produção vem da branch `claude/eloquent-ramanujan-k5e7iw`, publicada manualmente; a `main` ainda não tem o app.
+- Variáveis na Vercel: `AUTH_MODE=supabase`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (chave publishable), `DATABASE_URL` (transaction pooler, cadastrada pelo Matheus), `DATABASE_CA_CERT` (Supabase Root 2021 CA, a conexão verifica o certificado) e `CARGA_TOKEN`.
+- Pendências: confirmar o cadastro e o login reais pelo Supabase Auth; URLs de redirecionamento no Supabase; SMTP próprio antes do piloto; levar o app para a `main`; avaliar mudar a região das funções para perto do banco.
 
 ## Decisões importantes
 - 30/10/2026 — Base de conhecimento, dados consolidados de Iracemápolis e CSVs de carga (seed) adicionados ao repositório; tabela de cadeiras corrigida com a federação PT+PCdoB+PV.
