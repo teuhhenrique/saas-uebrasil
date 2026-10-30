@@ -11,6 +11,6 @@ describe('configuração da conexão', () => {
     expect(c.ssl).toEqual({ ca: 'LINHA1\nLINHA2', rejectUnauthorized: true });
   });
   it('exige a URL', () => {
-    expect(() => configConexao(undefined, undefined)).toThrow(/DATABASE_URL/);
+    expect(() => configConexao('', undefined)).toThrow(/DATABASE_URL/);
   });
 });
