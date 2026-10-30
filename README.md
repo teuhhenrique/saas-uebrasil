@@ -94,12 +94,16 @@ npm run build && npm run test:e2e
 
 ## Publicar (Supabase + Vercel)
 
-1. No Supabase, crie o projeto e copie a connection string do **Transaction pooler** (porta 6543).
-2. Aplique as migrações (sem `--simular-supabase`; lá o schema `auth` já existe):
-   `DATABASE_URL="<connection string>" npm run db:migrate`
-3. Carregue a cidade: `DATABASE_URL="<connection string>" npm run esteira:iracemapolis`.
-4. Na Vercel, importe o repositório e configure as variáveis: `DATABASE_URL` (pooler), `AUTH_MODE=supabase`, `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Project Settings → API).
-5. No Supabase Auth, cadastre a URL do site e `https://<seu-domínio>/auth/confirmar` como URL de redirecionamento.
+Há duas connection strings, as duas em Project Settings → Database → Connect (copie com a senha do banco já preenchida e acrescente `?sslmode=require` no fim):
+
+- **Session pooler** (porta 5432): para as migrações e a esteira de dados, que rodam no seu computador.
+- **Transaction pooler** (porta 6543): para o app na Vercel.
+
+1. Aplique as migrações (sem `--simular-supabase`; no Supabase o schema `auth` já existe):
+   `DATABASE_URL="<session pooler>" npm run db:migrate`
+2. Carregue a cidade: `DATABASE_URL="<session pooler>" npm run esteira:iracemapolis`
+3. Na Vercel, importe o repositório e configure as variáveis: `DATABASE_URL` (transaction pooler), `AUTH_MODE=supabase`, `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Project Settings → API Keys).
+4. No Supabase, em Authentication → URL Configuration, cadastre a URL do site (Site URL) e `https://<seu-domínio>/auth/confirmar` em Redirect URLs.
 
 O login pelo Supabase foi escrito, mas ainda não foi testado com um projeto real: teste o cadastro e o login logo depois de publicar.
 

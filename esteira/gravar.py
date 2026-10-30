@@ -25,7 +25,7 @@ def gravar(c: Carga, url: str, met: pd.DataFrame, forca: pd.DataFrame, conc: pd.
            cand: pd.DataFrame, relatorio: str) -> dict:
     m = c.municipio
     cod = m['codigo_tse']
-    with psycopg.connect(url) as conn, conn.cursor() as cur:
+    with psycopg.connect(url, prepare_threshold=None) as conn, conn.cursor() as cur:
         cur.execute(
             """insert into public.municipios (codigo_tse, nome, uf, cadeiras, zona_principal, ativado_em)
                values (%s, %s, %s, %s, %s, now())
@@ -108,7 +108,7 @@ def _int(v):
 
 def registrar_reprovacao(c: Carga, url: str, relatorio: str) -> None:
     """Guarda o relatório de uma carga reprovada, se o município já existir no banco."""
-    with psycopg.connect(url) as conn, conn.cursor() as cur:
+    with psycopg.connect(url, prepare_threshold=None) as conn, conn.cursor() as cur:
         cur.execute('select 1 from public.municipios where codigo_tse = %s', (c.municipio['codigo_tse'],))
         if cur.fetchone():
             cur.execute('insert into public.cargas (municipio_id, fonte, aprovada, relatorio) values (%s, %s, false, %s)',
