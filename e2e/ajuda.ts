@@ -13,6 +13,7 @@ export async function criarConta(page: Page, nome: string, email: string, proxim
   await page.getByLabel(/Senha/).fill('senha-forte-123');
   await page.getByRole('checkbox').check();
   await page.getByRole('button', { name: 'Criar conta' }).click();
+  await page.waitForURL((u) => !u.pathname.startsWith('/entrar'));
 }
 
 export async function criarOrganizacao(page: Page, nome: string, partido: string) {

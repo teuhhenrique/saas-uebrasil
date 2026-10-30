@@ -38,6 +38,28 @@ Registro vivo do projeto. O agente atualiza este arquivo ao fim de cada sprint.
   - Dependência Python nova: `psycopg` (grava no Postgres).
 - Pendências: rodar o leitor do TSE com os arquivos reais de Iracemápolis e comparar com o relatório do seed; os números 14 (MISSÃO) e 35 (DEMOCRATA) em 2026 vieram dos dados da análise e precisam ser confirmados no TSE.
 
+### Sprint 3 — Mapa e ficha da região (30/10/2026)
+- Entregue: aba **Mapa** com a grade das seções por local de votação, colorida por 9 métricas (votos do partido, força na eleição geral, prioridade de rua, abstenção, idade média, ensino superior, eleitores novos, mudança na abstenção, tamanho). Toque numa seção ou no nome do local para montar uma região. A **ficha da região** mostra o veredito em linguagem simples, barras região × cidade, quem vota ali (índice de território por partido), os candidatos mais votados na região e o detalhe técnico recolhível com os limites de método. Dá para pintar o território de qualquer candidato a vereador de 2024.
+- **Diagnóstico do partido** no topo do mapa (ficou de fora / a um passo / com bancada / mapa de entrada), com quociente e meta de votos.
+- Regras puras em `lib/eleitoral/territorio.ts` com testes (`tests/territorio.test.ts`, 9 casos) e fluxo em `e2e/mapa.spec.ts` (Benedito Carlos Freire no celular).
+- Como testar: entrar como presidente de um diretório do PL em Iracemápolis → Mapa → tocar em "E.M.E.F. Benedito Carlos Freire" → ver o veredito "Território em disputa" (índice 0,88). Num diretório do PSB aparece "Mapa de entrada", com o mapa colorido pelos votos de deputado de 2026.
+- Decisões tomadas:
+  - Não há coordenadas dos locais, então o "mapa" é a grade por local de votação, como no protótipo. Com latitude e longitude do TSE, dá para incluir um mapa geográfico depois.
+  - Partido que não disputou a municipal usa a força na eleição geral em todo o mapa e no veredito, com o aviso de que voto de deputado não é voto de vereador.
+  - A equipe de rua só vê as seções das suas tarefas (garantido no banco).
+  - Margens do diagnóstico: se a conta não bate com o oficial (caso da UNIÃO), elas usam o menor total de válidos que reproduz o oficial (13.294 em Iracemápolis) e a tela avisa que são estimativas. A fórmula não muda.
+- Pendências: mapa geográfico quando houver coordenadas.
+
+### Sprint 4 — Conta de cadeiras e simulador (30/10/2026)
+- Entregue: módulo isolado `lib/eleitoral/cadeiras.ts` (QE com o arredondamento do art. 106, QP com candidato de 10% do QE, sobras pela maior média com as barreiras de 80% e 20%, etapa final parametrizável, federação como unidade de disputa, art. 111, desempate) e a aba **Cadeiras** com o simulador: somar votos a qualquer unidade, ligar e desligar federações (inclusive a PSB + Cidadania, ainda em negociação), simular a chapa de outro partido, mudar o número de cadeiras, informar os votos válidos da ata e trocar a regra das sobras. Mostra a ordem das vagas e compara com o resultado oficial.
+- Testes: `tests/cadeiras.test.ts` (17 casos com Iracemápolis 2024) e `e2e/cadeiras.spec.ts`.
+- Como testar: aba Cadeiras de um diretório do PODE → em "Somar votos" do PODE, digitar 40 → a coluna Cadeiras passa de 1 para 2.
+- Decisões tomadas:
+  - Padrão: leitura do STF de 2024 para a etapa final das sobras (escolha do Matheus). A outra leitura fica a um clique, com o aviso de validação por advogado eleitoral.
+  - Divergência da UNIÃO **não foi "corrigida"**. Com os 13.291 somados, a UNIÃO (967) passa o piso (966,4) e toma a 3ª posição nas sobras. **Quem perde a cadeira é o PL** (fica com 2), não o PP. A base de conhecimento foi anotada. Com 966 votos para a UNIÃO, ou com válidos oficiais a partir de 13.294, o resultado oficial se repete; os dois casos têm teste.
+  - "Faltam para +1" refaz a conta inteira (os votos novos aumentam os válidos e o QE). O PODE fica a 39 votos, igual à análise. Para o PL dá 847, contra 899 na análise, que manteve o resto fixo.
+- Pendências: conferir a ata de 2024 (QE e válidos oficiais); regra das sobras para 2028 com advogado eleitoral.
+
 <!-- Modelo para cada sprint:
 ### Sprint N — Nome (dd/mm/aaaa)
 - Entregue:
