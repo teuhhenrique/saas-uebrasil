@@ -21,6 +21,23 @@ Registro vivo do projeto. O agente atualiza este arquivo ao fim de cada sprint.
   - Dependências novas: `pg` (acesso ao Postgres com RLS), `@supabase/ssr` e `@supabase/supabase-js` (login no modo supabase), `server-only` (impede que código de servidor vá para o navegador).
 - Pendências: testar o modo supabase quando houver projeto; exclusão e exportação de conta ficam para a Sprint 8.
 
+### Sprint 2 — Esteira de dados (30/10/2026)
+- Entregue: esteira em Python (`esteira/`) que lê uma fonte (seed ou arquivos do TSE), valida, calcula as métricas e grava tudo no Postgres numa única transação. Carga reprovada não é gravada.
+- Comando único: `python3 -m esteira.ativar --municipio <código TSE> --fonte tse --pasta dados_tse --uf SP` (ou `npm run esteira:iracemapolis` para a cidade piloto).
+- Tabelas novas (migração `20261030000200_dados_eleitorais.sql`): eleicoes, federacoes, locais_votacao, secoes, comparecimento_secao, resultados_secao, candidatos, perfil_secao, metricas_secao, forca_partido_secao (com o score de prioridade), concentracao_candidatos, cadeiras_oficiais e cargas (histórico com o relatório).
+- Validação: 38 de 38 checagens aprovadas para Iracemápolis (relatório em `docs/relatorios/validacao_65293_seed.md`): 60 seções, 8 locais, 13.291 válidos de vereador, prefeito 8.231 × 4.995, deputados = 14.686, votos das unidades da tabela de cadeiras e soma por seção igual ao comparecimento. O escore z de concentração recalculado bate com a análise original (diferença máxima de 0,62).
+- Testes: `esteira/testes/test_esteira.py` (9 casos) e `tests/rls_dados.test.ts` (prestador, equipe sem tarefa e quem não tem organização não veem o mapa; ninguém do app altera dado eleitoral).
+- Como testar: `npm run db:local` e `npm run esteira:iracemapolis`; depois `psql postgres://postgres:postgres@localhost:5432/mapa_da_chapa -c "select count(*) from secoes"` (deve dar 60).
+- Decisões tomadas:
+  - **Leitor do TSE testado só com arquivos sintéticos.** O site do TSE está bloqueado neste ambiente. `esteira/testes/sintetico.py` gera arquivos no formato oficial (`;`, latin-1, aspas, ZIP, ruído de outro município, 2º turno e código 97) a partir do seed, e o teste prova que o leitor devolve exatamente os mesmos números. Falta rodar com os arquivos reais.
+  - Score de prioridade = 60% ausentes da última municipal + 40% força do partido, ambos normalizados de 0 a 1 na cidade. Para partido que não disputou a municipal (PSB), a força usa a participação na eleição geral.
+  - Os eleitos de 2024 foram derivados do resultado oficial de cadeiras (os N mais votados de cada unidade), porque o seed não traz a situação de cada candidato. Com `consulta_cand` do TSE, vale a situação oficial.
+  - "% com ensino superior" conta superior completo e incompleto (ajustável em `esteira/fontes/tse.py`).
+  - Idade média = ponto médio das faixas (18 anos → 18,5; 21 a 24 → 23).
+  - Tabelas de referência novas: `seed/referencia/partidos.csv` (número → sigla por ano) e `seed/referencia/municipios.csv` (nome, UF, cadeiras e zona; cada cidade nova precisa de uma linha aqui).
+  - Dependência Python nova: `psycopg` (grava no Postgres).
+- Pendências: rodar o leitor do TSE com os arquivos reais de Iracemápolis e comparar com o relatório do seed; os números 14 (MISSÃO) e 35 (DEMOCRATA) em 2026 vieram dos dados da análise e precisam ser confirmados no TSE.
+
 <!-- Modelo para cada sprint:
 ### Sprint N — Nome (dd/mm/aaaa)
 - Entregue:
