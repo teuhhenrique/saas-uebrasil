@@ -99,7 +99,7 @@ Há duas connection strings, as duas em Project Settings → Database → Connec
 - **Session pooler** (porta 5432): para as migrações e a esteira de dados, que rodam no seu computador.
 - **Transaction pooler** (porta 6543): para o app na Vercel.
 
-1. Aplique as migrações (sem `--simular-supabase`; no Supabase o schema `auth` já existe):
+1. Aplique as migrações (no projeto do Matheus elas já foram aplicadas pelo conector do Supabase e o comando não faz nada; sem `--simular-supabase`, porque no Supabase o schema `auth` já existe):
    `DATABASE_URL="<session pooler>" npm run db:migrate`
 2. Carregue a cidade: `DATABASE_URL="<session pooler>" npm run esteira:iracemapolis`
 3. Na Vercel, importe o repositório e configure as variáveis: `DATABASE_URL` (transaction pooler), `AUTH_MODE=supabase`, `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Project Settings → API Keys).

@@ -91,6 +91,12 @@ Registro vivo do projeto. O agente atualiza este arquivo ao fim de cada sprint.
 - Pendências:
 -->
 
+## Banco no Supabase (30/10/2026)
+- Projeto `pkidoeibabarsivnwppx` (https://pkidoeibabarsivnwppx.supabase.co). As 5 migrações de `supabase/migrations/` foram aplicadas pelo conector do Supabase e registradas em `public._migracoes`, então `npm run db:migrate` não refaz nada.
+- 23 tabelas, todas com RLS. O gatilho que cria o perfil no cadastro foi testado no Supabase (transação desfeita).
+- `20261030000500_endurecer_funcoes.sql`: o alerta de segurança do Supabase apontou funções internas chamáveis por visitantes pela API pública. Visitantes sem login e as funções de gatilho foram bloqueados. Sobram 14 avisos "usuário logado pode executar"; são intencionais, porque as políticas de RLS e o app precisam dessas funções.
+- **Falta carregar Iracemápolis** (a esteira precisa da connection string do banco). Enquanto isso o app abre, mas não mostra município.
+
 ## Decisões importantes
 - 30/10/2026 — Base de conhecimento, dados consolidados de Iracemápolis e CSVs de carga (seed) adicionados ao repositório; tabela de cadeiras corrigida com a federação PT+PCdoB+PV.
 - 30/10/2026 — Stack definida: Next.js + TypeScript + Supabase + Vercel; pagamentos via Asaas; esteira do TSE em Python.
