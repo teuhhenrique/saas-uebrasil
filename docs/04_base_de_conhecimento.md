@@ -48,7 +48,7 @@ Implementar como módulo isolado, puro e testado.
 
 **Caso de teste de Iracemápolis 2024** (`seed/iracemapolis/cadeiras_2024_oficial.csv`):
 - QE 1.208; resultado oficial PL 3, PP 2, MDB 2, PODE 1, PSD 1, REPUBLICANOS 1, FE BRASIL (PT+PCdoB+PV) 1; UNIÃO e PRD sem cadeira.
-- **Divergência conhecida:** com 13.291 válidos o piso de 80% é 966,4 e a UNIÃO (967) passaria, ganhando a 3ª sobra no lugar do PP. O resultado oficial não reproduz isso. Até conferir a ata, o teste deve: (a) reproduzir o oficial quando a UNIÃO estiver abaixo do piso; (b) documentar o caso de borda. O módulo deve aceitar "votos válidos oficiais" como entrada opcional, além de somar os votos.
+- **Divergência conhecida:** com 13.291 válidos o piso de 80% é 966,4 e a UNIÃO (967) passaria, ganhando a 3ª sobra no lugar do PP. (Conferido pelo módulo de cadeiras em 30/10/2026: a UNIÃO toma a 3ª posição na fila das sobras, PP e MDB descem uma posição e **quem perde a cadeira é o PL**, que ficaria com 2.) O resultado oficial não reproduz isso. Até conferir a ata, o teste deve: (a) reproduzir o oficial quando a UNIÃO estiver abaixo do piso; (b) documentar o caso de borda. O módulo deve aceitar "votos válidos oficiais" como entrada opcional, além de somar os votos.
 - Margens que viram argumento de venda: PODE precisava de 39 votos para a 2ª cadeira; separados, PV (875) e PT (266) não passariam o piso, juntos elegeram.
 
 ## 5. Métricas do painel

@@ -15,6 +15,7 @@
 | `seed/iracemapolis/secoes_2026_urna.csv` e `secoes_2026_operacao.csv` | Urna, carga e operação (logs) por seção | 60 |
 | `seed/iracemapolis/cadeiras_2024_oficial.csv` | Resultado oficial das 11 cadeiras | 9 |
 | `seed/referencia/federacoes.csv` | Federações partidárias (a confirmar no TSE) | — |
+| `seed/iracemapolis/abrangencia_ruas.json` | Mapa de abrangência: 4.936 trechos de rua do OpenStreetMap (baixados em 31/10/2026) com a escola provável de cada um em dois modelos (só proximidade e ajustado ao eleitorado), 266 ruas com nome, as 8 escolas com coordenadas e o contorno do município. Gerado pelo Matheus no projeto "Análise de UE"; ruas © colaboradores do OpenStreetMap (licença ODbL, exige atribuição). | 4.936 |
 
 Os CSVs foram gerados por `scripts/extrair_seed_do_consolidado.py` e conferidos contra os totais de controle (`docs/04_base_de_conhecimento.md`, seção 9).
 

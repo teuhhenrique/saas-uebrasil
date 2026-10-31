@@ -1,6 +1,6 @@
 # Documento de produto — SaaS Eleitoral (nome provisório)
 
-Versão 0.1 · 30/10/2026 · Dono: Matheus Honorio
+Versão 0.2 · 30/10/2026 · Dono: Matheus Honorio
 
 ## 1. Problema
 Diretórios municipais e candidatos a vereador montam chapa e campanha no improviso. Em Iracemápolis, 2024, cadeiras foram decididas por dezenas de votos (o Podemos ficou a 39 votos da 2ª cadeira; a União fez 967 votos e não elegeu ninguém). Os dados para trabalhar melhor existem (TSE publica tudo por seção), mas são brutos e ninguém da política local consegue usá-los.
@@ -139,3 +139,14 @@ Referência de mercado: O Assessor (CRM de base eleitoral) cobra R$ 249/mês. Po
 | LGPD e regras do TSE | Sem dado de eleitor no núcleo; revisão jurídica antes de CRM e marketplace |
 | Dado do TSE atrasar ou mudar de formato | Esteira com validação e alerta; versão por data de referência |
 | Depender de um piloto só (PSB) | Vender diagnóstico para 3 a 5 organizações da região em paralelo |
+
+## 12. Decisões tomadas na construção (Sprints 1 a 6)
+- **Nome provisório:** Mapa da Chapa.
+- **Mapa de ruas (31/10/2026):** o mapa principal mostra as ruas da cidade pintadas pela escola provável de quem mora nelas (modelo de abrangência sobre o OpenStreetMap). A grade por seção continua como segunda visão. O app começa só em Iracemápolis.
+- **GPS do aparelho:** usado só no celular, na hora, para "onde estou" e para preencher o lugar da visita. Não é gravado.
+- **Navegação:** barra inferior Hoje · Mapa · Chapa · Tarefas · Mais; a tela Hoje é a entrada.
+- **Visibilidade de tarefas:** presidente, chefe e candidato veem todas as tarefas da organização; prestador e equipe só as suas. Tarefa do diretório pode ser compartilhada com as campanhas da chapa.
+- **Equipe de rua no mapa:** vê só as seções ligadas às próprias tarefas abertas (garantido no banco).
+- **Visitas:** a observação recusa CPF e telefone. Nenhum dado de eleitor é guardado.
+- **Sobras:** padrão pela leitura do STF de 2024, com a leitura anterior disponível no simulador. Precisa de validação de advogado eleitoral para 2028.
+- **Semáforo da chapa:** meta do pré-candidato dividida pelas seções do território, proporcional ao comparecimento, comparada com o peso da seção nos votos necessários (quociente × meta de cadeiras).

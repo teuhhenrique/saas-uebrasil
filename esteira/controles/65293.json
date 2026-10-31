@@ -1,0 +1,17 @@
+{
+  "_fonte": "docs/04_base_de_conhecimento.md, seções 3 e 9",
+  "secoes": 60,
+  "locais": 8,
+  "municipal-2024": {
+    "aptos": 17604,
+    "comparecimento": 14363,
+    "vereador": {"nominal": 12900, "legenda": 391, "validos": 13291, "branco": 598, "nulo": 474},
+    "prefeito": {"branco": 532, "nulo": 605, "candidatos": {"22": 8231, "55": 4995}}
+  },
+  "geral-2026": {
+    "aptos": 17627,
+    "comparecimento": 14686,
+    "dep_federal": {"total": 14686},
+    "dep_estadual": {"total": 14686}
+  }
+}
