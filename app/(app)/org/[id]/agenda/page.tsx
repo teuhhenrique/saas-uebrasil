@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { FormAcao } from '@/components/FormAcao';
 import { CampoLugar } from '@/components/tarefas/CampoLugar';
+import { BotaoOndeEstou } from '@/components/tarefas/BotaoOndeEstou';
 import { CartaoTarefa } from '@/components/tarefas/CartaoTarefa';
 import { dataValida, hojeSP, segundaDaSemana, somarDias } from '@/lib/datas';
 import { contextoOrg } from '@/lib/dados/orgs';
@@ -20,7 +21,7 @@ export default async function PaginaAgenda({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ semana?: string }>;
+  searchParams: Promise<{ semana?: string; lugar?: string }>;
 }) {
   const { u, org, id } = await contextoOrg(params);
   if (!pode(org.papel, 'ver_mapa')) notFound();
@@ -113,9 +114,11 @@ export default async function PaginaAgenda({
       </section>
 
       <section className="grid gap-4 lg:grid-cols-2">
+        <div id="visita" className="scroll-mt-4">
         <FormAcao acao={acaoRegistrarVisita.bind(null, id)} botao="Registrar visita" className="cartao space-y-3">
           <h2 className="font-semibold">Registrar visita feita</h2>
-          <CampoLugar lugares={lugares} rotulo="Onde foi" obrigatorio />
+          <CampoLugar lugares={lugares} rotulo="Onde foi" obrigatorio id="lugar-visita" padrao={sp.lugar} />
+          <BotaoOndeEstou municipio={org.municipio_id} alvo="lugar-visita" />
           <label className="block">
             <span className="rotulo">Quando</span>
             <input type="date" name="data" className="campo" defaultValue={hoje} max={hoje} />
@@ -126,9 +129,10 @@ export default async function PaginaAgenda({
           </label>
           <p className="text-xs text-apagado">
             Não registre nome, telefone, CPF ou opinião de eleitores. O app guarda só onde, quando, quem foi e o que
-            aconteceu (LGPD).
+            aconteceu (LGPD). A localização do celular só preenche o campo e não é gravada.
           </p>
         </FormAcao>
+        </div>
         <div className="cartao">
           <h2 className="mb-2 font-semibold">Visitas recentes</h2>
           {visitas.length === 0 ? (

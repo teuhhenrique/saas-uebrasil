@@ -22,7 +22,7 @@ export default async function PaginaTarefas({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ ver?: string; lugar?: string }>;
+  searchParams: Promise<{ ver?: string; lugar?: string; titulo?: string }>;
 }) {
   const { u, org, id } = await contextoOrg(params);
   const sp = await searchParams;
@@ -87,7 +87,7 @@ export default async function PaginaTarefas({
             <FormAcao acao={acaoCriarTarefa.bind(null, id)} botao="Criar tarefa" className="mt-3 space-y-3">
               <label className="block">
                 <span className="rotulo">O que fazer</span>
-                <input name="titulo" className="campo" required maxLength={160} placeholder="Ex.: Caminhada no bairro" />
+                <input name="titulo" className="campo" required maxLength={160} placeholder="Ex.: Caminhada no bairro" defaultValue={sp.titulo?.slice(0, 160)} />
               </label>
               <label className="block">
                 <span className="rotulo">Detalhes (opcional)</span>

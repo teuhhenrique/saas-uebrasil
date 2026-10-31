@@ -63,7 +63,7 @@ export default async function PaginaEquipe({ params }: { params: Promise<{ id: s
                       {dataBR(c.expira_em)}
                     </p>
                   </div>
-                  <CopiarLink caminho={`/convite/${c.token}`} />
+                  <CopiarLink caminho={`/convite/${c.token}`} textoWhatsApp={`Você foi convidado(a) para entrar em ${org.nome} no Mapa da Chapa como ${ROTULO_PAPEL[c.papel]}. Abra o link:`} />
                   <form action={acaoRevogarConvite.bind(null, id, c.id)}>
                     <button className="chip min-h-11" type="submit">
                       Cancelar

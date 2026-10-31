@@ -109,3 +109,10 @@ export async function contextoOrg(params: Promise<{ id: string }>) {
   if (!org) notFound();
   return { u, org, id };
 }
+
+export async function meuNome(uid: string): Promise<string> {
+  return comoUsuario(uid, async (db) => {
+    const r = await db.query(`select coalesce(nullif(nome, ''), split_part(email, '@', 1)) as nome from perfis where id = auth.uid()`);
+    return (r.rows[0]?.nome as string) ?? '';
+  });
+}

@@ -142,7 +142,9 @@ Referência de mercado: O Assessor (CRM de base eleitoral) cobra R$ 249/mês. Po
 
 ## 12. Decisões tomadas na construção (Sprints 1 a 6)
 - **Nome provisório:** Mapa da Chapa.
-- **Mapa sem coordenadas:** a Fase 1 mostra as seções em grade por local de votação. O mapa geográfico entra quando houver latitude e longitude dos locais.
+- **Mapa de ruas (31/10/2026):** o mapa principal mostra as ruas da cidade pintadas pela escola provável de quem mora nelas (modelo de abrangência sobre o OpenStreetMap). A grade por seção continua como segunda visão. O app começa só em Iracemápolis.
+- **GPS do aparelho:** usado só no celular, na hora, para "onde estou" e para preencher o lugar da visita. Não é gravado.
+- **Navegação:** barra inferior Hoje · Mapa · Chapa · Tarefas · Mais; a tela Hoje é a entrada.
 - **Visibilidade de tarefas:** presidente, chefe e candidato veem todas as tarefas da organização; prestador e equipe só as suas. Tarefa do diretório pode ser compartilhada com as campanhas da chapa.
 - **Equipe de rua no mapa:** vê só as seções ligadas às próprias tarefas abertas (garantido no banco).
 - **Visitas:** a observação recusa CPF e telefone. Nenhum dado de eleitor é guardado.

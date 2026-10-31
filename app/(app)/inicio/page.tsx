@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { FormAcao } from '@/components/FormAcao';
 import { exigirUsuario } from '@/lib/auth';
 import { listarMunicipios, minhasOrgs } from '@/lib/dados/orgs';
@@ -7,9 +8,11 @@ import { acaoCriarOrganizacao } from './acoes';
 
 export const metadata = { title: 'Início' };
 
-export default async function PaginaInicio() {
+export default async function PaginaInicio({ searchParams }: { searchParams: Promise<{ todas?: string }> }) {
   const u = await exigirUsuario();
   const [orgs, municipios] = await Promise.all([minhasOrgs(u.id), listarMunicipios(u.id)]);
+  // Quem participa de uma organização só vai direto para a tela Hoje dela.
+  if (orgs.length === 1 && !(await searchParams).todas) redirect(`/org/${orgs[0].id}`);
 
   return (
     <div className="grid gap-6 md:grid-cols-[1fr_360px]">

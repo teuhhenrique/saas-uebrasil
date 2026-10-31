@@ -88,6 +88,13 @@ def principal(argv: list[str] | None = None) -> int:
     n = gravar.gravar(carga, a.banco, met, forca, conc, cand, texto)
     print(f"Gravado: {n['secoes']} seções, {n['resultados']} linhas de resultado, {n['candidatos']} candidatos "
           f'em {time.time() - t0:.0f}s.')
+    arq_geo = a.pasta / 'abrangencia_ruas.json'
+    if arq_geo.exists():
+        import json
+        from esteira import geo
+        dados = geo.compactar(json.loads(arq_geo.read_text(encoding='utf-8')))
+        geo.gravar(a.banco, a.municipio, dados, dados['meta']['fonte'])
+        print(f"Mapa de ruas gravado: {len(dados['segs'])} trechos, {len(dados['ruas'])} ruas.")
     return 0
 
 

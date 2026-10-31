@@ -3,7 +3,7 @@ import type { NextConfig } from 'next';
 const config: NextConfig = {
   serverExternalPackages: ['pg'],
   // A rota de carga lê o SQL da cidade em tempo de execução.
-  outputFileTracingIncludes: { '/api/admin/carregar-cidade': ['./db/seed/**'] },
+  outputFileTracingIncludes: { '/api/admin/carregar-cidade': ['./db/seed/**', './db/geo/**'] },
   poweredByHeader: false,
   async headers() {
     return [

@@ -2,9 +2,23 @@
 
 import { useState } from 'react';
 
-export function CopiarLink({ caminho }: { caminho: string }) {
+export function CopiarLink({ caminho, textoWhatsApp }: { caminho: string; textoWhatsApp?: string }) {
   const [copiado, setCopiado] = useState(false);
+  const whatsapp = textoWhatsApp ? (
+    <button
+      type="button"
+      className="botao"
+      onClick={() => {
+        const url = `${window.location.origin}${caminho}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(`${textoWhatsApp} ${url}`)}`, '_blank', 'noopener');
+      }}
+    >
+      Enviar pelo WhatsApp
+    </button>
+  ) : null;
   return (
+    <>
+    {whatsapp}
     <button
       type="button"
       className="botao-secundario"
@@ -21,5 +35,6 @@ export function CopiarLink({ caminho }: { caminho: string }) {
     >
       {copiado ? 'Link copiado' : 'Copiar link'}
     </button>
+    </>
   );
 }

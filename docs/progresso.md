@@ -3,7 +3,7 @@
 Registro vivo do projeto. O agente atualiza este arquivo ao fim de cada sprint.
 
 ## Situação atual
-- **Sprint atual:** Sprints 1 a 6 concluídas em 30/10/2026. Próxima: Sprint 7 — Cobrança e entrada (depende de CNPJ e conta no Asaas).
+- **Sprint atual:** Sprints 1 a 6 concluídas em 30/10/2026; redesenho com mapa de ruas e GPS em 31/10/2026 (pedido do Matheus, fora do roteiro original). Próximas do roteiro: Cobrança e entrada (depende de CNPJ e Asaas) e Endurecimento.
 - **Cidade de teste:** Iracemápolis-SP (código TSE 65293, 11 cadeiras)
 - **Piloto comercial:** PSB de Iracemápolis
 
@@ -82,6 +82,22 @@ Registro vivo do projeto. O agente atualiza este arquivo ao fim de cada sprint.
   - Meta de votos da chapa = quociente da última municipal × meta de cadeiras (editável pelo presidente). É uma aproximação: o quociente de 2028 depende do comparecimento de 2028.
   - O banco de talentos mostra candidatos de qualquer partido, porque serve para recrutamento.
 - Pendências: confirmar com advogado eleitoral as regras de 2028 para a cota (percentual e arredondamento) e para o número máximo de candidatos.
+
+### Sprint extra — Redesenho, mapa de ruas e GPS (31/10/2026)
+- Pedido: deixar o app mais intuitivo a partir do protótipo aprovado pelo Matheus (https://claude.ai/artifact/2xSinvVG3NufARUTsMQJMm) e incluir o mapa de abrangência por rua que ele montou.
+- Entregue:
+  - **Navegação:** barra fixa embaixo no celular (Hoje · Mapa · Chapa · Tarefas · Mais) e abas no topo no computador. Quem tem uma organização só entra direto nela.
+  - **Tela Hoje:** roteiro de rua do dia, tarefas de hoje e atrasadas (com "concluir" num toque), resumo da chapa com alerta de cota e atalho para o mapa.
+  - **Mapa de ruas** (aba padrão do Mapa): 4.936 trechos do OpenStreetMap pintados pela escola provável, com três modelos (ajustado ao eleitorado, só proximidade e onde discordam), arrastar e pinça, escolas clicáveis com lista de ruas, busca de rua sem acento ("onde vota quem mora na rua…") e "Tarefa nesta rua". A grade por seção continua na aba Seções e abre com a escola já selecionada.
+  - **GPS do aparelho:** "Onde estou" mostra o ponto no mapa, a rua mais próxima e a escola da área, com "Registrar visita aqui" e "Criar tarefa aqui"; no registro de visita, "Usar minha localização" preenche o lugar.
+  - **Tela Mais:** troca de organização, agenda, cadeiras, equipe e sair. Convite pelo WhatsApp.
+- Banco: migração `20261031000600_mapa_ruas.sql` (`geo_municipio`, com o mesmo RLS do mapa). A esteira grava o mapa de ruas quando há `abrangencia_ruas.json` na pasta da cidade; em produção, a rota de carga grava a partir de `db/geo/65293.json` (gerado por `python3 -m esteira.geo`).
+- Testes: `tests/geo.test.ts` (9 casos, inclusive "o GPS de cada escola cai a menos de 5 m do ponto dela no mapa"), RLS do mapa de ruas em `tests/rls_dados.test.ts` e `e2e/ruas.spec.ts` (busca, escola e GPS simulado em frente à Cesarino Borba). Total: 90 testes de lógica e permissões, 9 da esteira e 14 de ponta a ponta.
+- Decisões tomadas:
+  - **GPS só no aparelho.** A posição é usada na hora para mostrar onde a pessoa está e preencher o lugar da visita; o app não grava nem envia coordenadas. Registrar trajeto da equipe exigiria consentimento e parecer jurídico (LGPD).
+  - O mapa de ruas fica no banco (`geo_municipio`), não num arquivo público, para seguir a regra "a esteira grava, o app só lê" e a mesma permissão do mapa de seções.
+  - A origem do mapa (lat −22,587; lon −47,516) é recalculada das 8 escolas; elas concordam com menos de 1 m de diferença.
+- Pendências: o modelo de ruas é estimativa (27 km em dúvida); confirmar em campo as áreas de fronteira. Para outra cidade, falta o script que gera o `abrangencia_ruas.json` (projeto Análise de UE).
 
 <!-- Modelo para cada sprint:
 ### Sprint N — Nome (dd/mm/aaaa)

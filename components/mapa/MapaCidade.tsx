@@ -24,7 +24,10 @@ export function MapaCidade({
   usaGeral,
   tarefasPorSecao = {},
   linkTarefas,
+  localInicial,
 }: {
+  /** Código do local de votação já selecionado ao abrir (vindo do mapa de ruas). */
+  localInicial?: number;
   dados: DadosMapa;
   partido: string;
   usaGeral: boolean;
@@ -35,7 +38,9 @@ export function MapaCidade({
   const S = dados.secoes;
   const P = siglaExibicao(partido);
   const [metrica, setMetrica] = useState(usaGeral ? 'd26' : 'pp');
-  const [sel, setSel] = useState<Set<number>>(new Set());
+  const [sel, setSel] = useState<Set<number>>(
+    () => new Set(localInicial ? S.map((s, i) => (s.local === localInicial ? i : -1)).filter((i) => i >= 0) : []),
+  );
   const [candidato, setCandidato] = useState<number | null>(null);
   const [foco, setFoco] = useState<number | null>(null);
 

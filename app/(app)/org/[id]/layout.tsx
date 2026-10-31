@@ -1,27 +1,20 @@
-import { notFound } from 'next/navigation';
-import { NavOrg } from '@/components/NavOrg';
-import { exigirUsuario } from '@/lib/auth';
-import { obterOrg } from '@/lib/dados/orgs';
+import { NavOrg, type ItemNav } from '@/components/NavOrg';
+import { contextoOrg } from '@/lib/dados/orgs';
 import { ROTULO_PAPEL, ROTULO_TIPO, pode } from '@/lib/permissoes';
 
 export default async function LayoutOrg({ children, params }: { children: React.ReactNode; params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const u = await exigirUsuario();
-  const org = await obterOrg(u.id, id);
-  if (!org) notFound();
-
-  const itens = [
-    { href: `/org/${id}`, rotulo: 'Visão geral', mostrar: true },
-    { href: `/org/${id}/mapa`, rotulo: 'Mapa', mostrar: pode(org.papel, 'ver_mapa') || org.papel === 'equipe' },
-    { href: `/org/${id}/cadeiras`, rotulo: 'Cadeiras', mostrar: pode(org.papel, 'ver_cadeiras') },
-    { href: `/org/${id}/chapa`, rotulo: 'Chapa', mostrar: pode(org.papel, 'ver_chapa') },
-    { href: `/org/${id}/tarefas`, rotulo: 'Tarefas', mostrar: true },
-    { href: `/org/${id}/agenda`, rotulo: 'Agenda', mostrar: pode(org.papel, 'ver_mapa') },
-    { href: `/org/${id}/equipe`, rotulo: 'Equipe', mostrar: true },
-  ].filter((i) => i.mostrar);
+  const { org, id } = await contextoOrg(params);
+  const base = `/org/${id}`;
+  const itens: ItemNav[] = [
+    { href: base, rotulo: 'Hoje', icone: 'hoje' as const },
+    ...(pode(org.papel, 'ver_mapa') || org.papel === 'equipe' ? [{ href: `${base}/mapa`, rotulo: 'Mapa', icone: 'mapa' as const }] : []),
+    ...(pode(org.papel, 'ver_chapa') ? [{ href: `${base}/chapa`, rotulo: 'Chapa', icone: 'chapa' as const }] : []),
+    { href: `${base}/tarefas`, rotulo: 'Tarefas', icone: 'tarefas' as const },
+    { href: `${base}/mais`, rotulo: 'Mais', icone: 'mais' as const },
+  ];
 
   return (
-    <div>
+    <div className="pb-24 lg:pb-0">
       <div className="mb-3">
         <p className="text-xs text-apagado">
           {ROTULO_TIPO[org.tipo]} · {org.partido} · {org.municipio}-{org.uf}
@@ -29,7 +22,7 @@ export default async function LayoutOrg({ children, params }: { children: React.
         </p>
         <h1 className="text-xl font-bold leading-tight">{org.nome}</h1>
       </div>
-      <NavOrg itens={itens.map(({ href, rotulo }) => ({ href, rotulo }))} />
+      <NavOrg itens={itens} base={base} />
       <div className="mt-4">{children}</div>
     </div>
   );

@@ -37,6 +37,11 @@ describe('dados eleitorais carregados pela esteira', () => {
     }
   });
 
+  it('mapa de ruas: o presidente vê; prestador, equipe sem tarefa e forasteiro não', async () => {
+    expect(await contar(presidente, 'geo_municipio')).toBe(1);
+    for (const uid of [prestador, equipe, forasteiro]) expect(await contar(uid, 'geo_municipio')).toBe(0);
+  });
+
   it('ninguém do app grava dado eleitoral', async () => {
     await expect(
       como(presidente, (db) => db.query(`update resultados_secao set votos = votos + 40 where partido = 'PODE'`)),

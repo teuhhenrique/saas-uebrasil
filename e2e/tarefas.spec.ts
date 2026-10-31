@@ -32,7 +32,7 @@ test('tarefa semanal na seção 103 aparece no mapa e na agenda do candidato', a
   await expect(pres.getByText('Tarefa criada.')).toBeVisible();
 
   // candidato vê no mapa (marcador na seção 103) e na agenda
-  await cand.goto(`/org/${org}/mapa`);
+  await cand.goto(`/org/${org}/mapa?vista=secoes`);
   await expect(cand.getByRole('button', { name: /Seção 103: .*1 tarefa/ })).toBeVisible();
   await cand.goto(`/org/${org}/agenda`);
   await expect(cand.getByText('Caminhada na seção 103')).toBeVisible();

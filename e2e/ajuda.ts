@@ -17,7 +17,7 @@ export async function criarConta(page: Page, nome: string, email: string, proxim
 }
 
 export async function criarOrganizacao(page: Page, nome: string, partido: string) {
-  await page.goto('/inicio');
+  await page.goto('/inicio?todas=1');
   await page.getByLabel('Nome', { exact: true }).fill(nome);
   await page.getByLabel('Partido (sigla)').fill(partido);
   await page.getByRole('button', { name: 'Criar' }).click();

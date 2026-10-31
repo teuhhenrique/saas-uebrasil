@@ -41,8 +41,24 @@ export async function GET(request: NextRequest) {
           [municipio],
         )
       ).rows[0];
+    // Mapa de ruas: grava se ainda não houver (arquivo gerado por `python3 -m esteira.geo`).
+    const carregarRuas = async () => {
+      const ja = (await db.query('select 1 from geo_municipio where municipio_id = $1', [municipio])).rowCount;
+      const arq = path.join(process.cwd(), 'db', 'geo', `${municipio}.json`);
+      if (ja || !fs.existsSync(arq)) return ja ? 'já carregado' : 'sem arquivo';
+      const geo = JSON.parse(fs.readFileSync(arq, 'utf8'));
+      await db.query('insert into geo_municipio (municipio_id, dados, fonte) values ($1, $2, $3)', [
+        municipio,
+        JSON.stringify(geo.dados),
+        geo.fonte,
+      ]);
+      return 'carregado agora';
+    };
+
     const antes = await contar();
-    if (antes.secoes > 0) return NextResponse.json({ ok: true, ja_carregada: true, ...antes });
+    if (antes.secoes > 0) {
+      return NextResponse.json({ ok: true, ja_carregada: true, ...antes, mapa_ruas: await carregarRuas() });
+    }
 
     const sql = fs.readFileSync(path.join(process.cwd(), 'db', 'seed', `${municipio}.sql`), 'utf8');
     try {
@@ -53,6 +69,6 @@ export async function GET(request: NextRequest) {
       await db.query('rollback').catch(() => {});
       return NextResponse.json({ erro: e instanceof Error ? e.message : 'falha na carga' }, { status: 500 });
     }
-    return NextResponse.json({ ok: true, ja_carregada: false, ...(await contar()) });
+    return NextResponse.json({ ok: true, ja_carregada: false, ...(await contar()), mapa_ruas: await carregarRuas() });
   });
 }
