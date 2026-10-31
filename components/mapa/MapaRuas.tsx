@@ -23,7 +23,7 @@ const CENTRO = { x: 0, y: 50 };
 const MODOS: { id: Modo; rotulo: string; texto: string }[] = [
   { id: 'ajust', rotulo: 'Ajustado ao eleitorado', texto: 'Cada rua vai para a escola mais provável, com as áreas ajustadas ao número de eleitores de cada escola.' },
   { id: 'prox', rotulo: 'Só proximidade', texto: 'Cada rua vai para a escola mais perto andando pelas ruas, sem ajuste ao eleitorado.' },
-  { id: 'disc', rotulo: 'Onde discordam', texto: 'Em laranja, as ruas onde os dois modelos apontam escolas diferentes. Ali vale confirmar com gente de campo.' },
+  { id: 'disc', rotulo: 'Onde discordam', texto: 'Em laranja, as ruas onde os dois modelos apontam escolas diferentes: zona de fronteira, onde o eleitor pode votar em qualquer das duas escolas, porque o domicílio eleitoral é flexível.' },
 ];
 
 type Gps = { x: number; y: number; precisao: number; onde: Onde };

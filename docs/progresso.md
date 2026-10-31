@@ -97,7 +97,9 @@ Registro vivo do projeto. O agente atualiza este arquivo ao fim de cada sprint.
   - **GPS só no aparelho.** A posição é usada na hora para mostrar onde a pessoa está e preencher o lugar da visita; o app não grava nem envia coordenadas. Registrar trajeto da equipe exigiria consentimento e parecer jurídico (LGPD).
   - O mapa de ruas fica no banco (`geo_municipio`), não num arquivo público, para seguir a regra "a esteira grava, o app só lê" e a mesma permissão do mapa de seções.
   - A origem do mapa (lat −22,587; lon −47,516) é recalculada das 8 escolas; elas concordam com menos de 1 m de diferença.
-- Pendências: o modelo de ruas é estimativa (27 km em dúvida); confirmar em campo as áreas de fronteira. Para outra cidade, falta o script que gera o `abrangencia_ruas.json` (projeto Análise de UE).
+- Ruas em dúvida (27 km onde os modelos discordam) **ficam como estão**, por decisão do Matheus em 31/10/2026: o domicílio eleitoral é flexível e elástico, então a fronteira entre escolas é naturalmente difusa. O mapa as apresenta como zona de fronteira, não como erro.
+- Publicação automática: a partir de 31/10/2026 o código entra na `main` por pull request e a Vercel publica sozinha a cada merge.
+- Pendências: para outra cidade, falta o script que gera o `abrangencia_ruas.json` (projeto Análise de UE). A proteção contra senhas vazadas do Supabase só existe no plano pago (Pro).
 
 <!-- Modelo para cada sprint:
 ### Sprint N — Nome (dd/mm/aaaa)
