@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { comoSistema } from '@/lib/db';
 
 // Diagnóstico de velocidade: onde a função roda, em que região está o banco e quanto demora uma ida e volta.
-// Só responde com o segredo CARGA_TOKEN. Não devolve a URL nem a senha do banco, só o nome da região.
+// Em produção só responde com o segredo CARGA_TOKEN; na prévia, a Vercel já exige login da equipe. Não devolve a URL nem a senha do banco, só o nome da região.
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
@@ -15,7 +15,8 @@ function confere(recebido: string, esperado: string) {
 
 export async function GET(request: NextRequest) {
   const esperado = process.env.CARGA_TOKEN ?? '';
-  if (esperado.length < 32 || !confere(request.nextUrl.searchParams.get('token') ?? '', esperado)) {
+  const previa = process.env.VERCEL_ENV === 'preview';
+  if (!previa && (esperado.length < 32 || !confere(request.nextUrl.searchParams.get('token') ?? '', esperado))) {
     return NextResponse.json({ erro: 'não encontrado' }, { status: 404 });
   }
   let regiaoBanco = 'desconhecida';
