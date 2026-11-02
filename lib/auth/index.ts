@@ -13,9 +13,12 @@ export type Usuario = { id: string; email: string };
 
 export const usuarioAtual = cache(async (): Promise<Usuario | null> => {
   if (modoAuth() === 'supabase') {
+    // getClaims confere a assinatura do token no próprio servidor (chaves públicas do projeto, guardadas
+    // em memória), sem ir ao Supabase a cada página como o getUser fazia.
     const sb = await clienteSupabase();
-    const { data } = await sb.auth.getUser();
-    return data.user ? { id: data.user.id, email: data.user.email ?? '' } : null;
+    const { data } = await sb.auth.getClaims();
+    const c = data?.claims;
+    return c?.sub ? { id: c.sub, email: (c.email as string | undefined) ?? '' } : null;
   }
   const uid = lerTokenSessao((await cookies()).get(COOKIE_SESSAO)?.value);
   if (!uid) return null;
