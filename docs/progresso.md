@@ -101,6 +101,24 @@ Registro vivo do projeto. O agente atualiza este arquivo ao fim de cada sprint.
 - Publicação automática: a partir de 31/10/2026 o código entra na `main` por pull request e a Vercel publica sozinha a cada merge.
 - Pendências: para outra cidade, falta o script que gera o `abrangencia_ruas.json` (projeto Análise de UE). A proteção contra senhas vazadas do Supabase só existe no plano pago (Pro).
 
+### Sprint 8 — Velocidade e fluidez (02/11/2026)
+- Pedido: deixar o app fluido "como a Apple", dinâmico, instalável e útil sem sinal na rua, sem sair do plano gratuito.
+- Causa da lentidão (medida em produção pela rota `/api/saude`): o banco do Supabase está no **Oregon (us-west-2)** e as funções da Vercel rodavam em **Washington (iad1)**: 57 ms por consulta, e cada tela faz dezenas. Além disso, o login era conferido duas vezes pela internet a cada página, a organização era lida duas vezes e cada transação mandava 3 comandos de preparo separados.
+- Entregue:
+  - **Região:** funções em `pdx1` (Oregon), ao lado do banco (`vercel.json`). Medido na Vercel: consulta 57 ms → 3 ms; abrir conexão 370 ms → 49 ms; transação típica de tela (3 consultas) ~400 ms → 10 ms.
+  - **Banco:** papel e identidade do usuário num comando só (`inicioTransacao`), conexões reaproveitadas, organização lida uma vez por requisição, 15 regras de RLS calculando o usuário uma vez por consulta e 12 índices nas ligações usadas pelas telas (migração `20261102000700_desempenho.sql`, sem mudar o sentido de nenhuma regra).
+  - **Login:** `getClaims` no lugar de `getUser`: a assinatura do token é conferida no servidor, sem ir ao Supabase a cada página.
+  - **App instalável:** manifesto e ícones; no celular, "Adicionar à tela inicial" abre em tela cheia.
+  - **Offline na rua:** o service worker (`public/sw.js`) guarda as telas abertas, as abas principais e o mapa de ruas. Visita, tarefa nova e "concluir" sem sinal vão para a fila do aparelho e são enviadas sozinhas quando a internet volta (`/api/fila`, mesmas regras dos formulários em `lib/acoes/tarefas.ts`). Um id gerado no aparelho impede gravar duas vezes (migração `20261102000800_fila_offline.sql`). Uma faixa mostra "Sem internet" e o que está guardado, com opção de descartar.
+  - **Fluidez:** concluir tarefa responde na hora (visto animado, item recolhe, vibração leve no Android), a aba tocada acende antes de a tela chegar, esqueleto de carregamento, transição curta entre telas, avisos flutuantes, toque com leve "afundar". Tudo respeita "reduzir movimento" do aparelho. Telas visitadas ficam 30 s na memória do navegador (ir e voltar entre abas é instantâneo). O mapa de ruas só é baixado de novo quando muda (304).
+  - **Despertador:** a Vercel chama `/api/despertar` uma vez por dia (protegido por `CRON_SECRET`) para o Supabase gratuito não pausar após 7 dias sem uso.
+- Testes: `tests/fila.test.ts` (6 casos: envio repetido não duplica, CPF recusado pela fila, outro partido barrado pelo RLS, concluir duas vezes, comando de abertura sem brecha de injeção) e `e2e/offline.spec.ts` (sem internet: abre a agenda guardada, registra visita e conclui tarefa; ao voltar o sinal, envia os dois; sair apaga o que estava guardado). Total: 96 de lógica e permissões, 9 da esteira e 18 de ponta a ponta.
+- Decisões tomadas:
+  - Ao **sair da conta**, o app apaga as telas, o mapa e a fila guardados no aparelho. Se houver registro não enviado, pergunta antes.
+  - A fila guarda só tarefas, status e visitas da própria pessoa (nenhum dado de eleitor). A observação da visita passa pela mesma checagem de CPF e telefone quando chega ao servidor.
+  - No iPhone o navegador não permite vibrar; a animação faz o papel da resposta tátil.
+- Pendências: o banco ficou em Oregon porque o projeto foi criado lá. Para o usuário no Brasil, o ideal é o banco em São Paulo (sa-east-1) com as funções em `gru1`: cada tela ganharia ~150 ms. Isso exige criar um projeto novo no Supabase e migrar (decisão do Matheus).
+
 <!-- Modelo para cada sprint:
 ### Sprint N — Nome (dd/mm/aaaa)
 - Entregue:
@@ -116,8 +134,8 @@ Registro vivo do projeto. O agente atualiza este arquivo ao fim de cada sprint.
 - Iracemápolis carregada em 30/10/2026 pela rota `/api/admin/carregar-cidade` (SQL gerado pela esteira em `db/seed/65293.sql`): 60 seções, 8 locais, 11.764 linhas de resultado, 779 candidatos e 13.291 válidos de vereador, conferidos no Supabase.
 
 ## App publicado (30/10/2026)
-- https://saas-uebrasil.vercel.app (Vercel, projeto `saas-uebrasil`, região iad1). O deploy de produção vem da branch `claude/eloquent-ramanujan-k5e7iw`, publicada manualmente; a `main` ainda não tem o app.
-- Variáveis na Vercel: `AUTH_MODE=supabase`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (chave publishable), `DATABASE_URL` (transaction pooler, cadastrada pelo Matheus), `DATABASE_CA_CERT` (Supabase Root 2021 CA, a conexão verifica o certificado) e `CARGA_TOKEN`.
+- https://saas-uebrasil.vercel.app (Vercel, projeto `saas-uebrasil`, região pdx1 desde 02/11/2026, ao lado do banco em us-west-2). O deploy de produção vem da branch `claude/eloquent-ramanujan-k5e7iw`, publicada manualmente; a `main` ainda não tem o app.
+- Variáveis na Vercel: `AUTH_MODE=supabase`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (chave publishable), `DATABASE_URL` (transaction pooler, cadastrada pelo Matheus), `DATABASE_CA_CERT` (Supabase Root 2021 CA, a conexão verifica o certificado) `CARGA_TOKEN` e `CRON_SECRET` (despertador diário).
 - Pendências: confirmar o cadastro e o login reais pelo Supabase Auth; URLs de redirecionamento no Supabase; SMTP próprio antes do piloto; levar o app para a `main`; avaliar mudar a região das funções para perto do banco.
 
 ## Decisões importantes
