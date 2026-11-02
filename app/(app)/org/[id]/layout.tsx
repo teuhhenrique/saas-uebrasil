@@ -1,4 +1,5 @@
 import { NavOrg, type ItemNav } from '@/components/NavOrg';
+import { AquecerAbas } from '@/components/RegistrarSW';
 import { contextoOrg } from '@/lib/dados/orgs';
 import { ROTULO_PAPEL, ROTULO_TIPO, pode } from '@/lib/permissoes';
 
@@ -23,6 +24,7 @@ export default async function LayoutOrg({ children, params }: { children: React.
         <h1 className="text-xl font-bold leading-tight">{org.nome}</h1>
       </div>
       <NavOrg itens={itens} base={base} />
+      <AquecerAbas urls={[...itens.filter((i) => i.icone !== 'mais').map((i) => i.href), `${base}/agenda`]} />
       <div className="mt-4">{children}</div>
     </div>
   );

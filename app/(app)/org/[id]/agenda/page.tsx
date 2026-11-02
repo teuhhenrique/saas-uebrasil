@@ -115,7 +115,7 @@ export default async function PaginaAgenda({
 
       <section className="grid gap-4 lg:grid-cols-2">
         <div id="visita" className="scroll-mt-4">
-        <FormAcao acao={acaoRegistrarVisita.bind(null, id)} botao="Registrar visita" className="cartao space-y-3">
+        <FormAcao acao={acaoRegistrarVisita.bind(null, id)} offline={{ tipo: 'visita', orgId: id, rotulo: 'Visita' }} botao="Registrar visita" className="cartao space-y-3">
           <h2 className="font-semibold">Registrar visita feita</h2>
           <CampoLugar lugares={lugares} rotulo="Onde foi" obrigatorio id="lugar-visita" padrao={sp.lugar} />
           <BotaoOndeEstou municipio={org.municipio_id} alvo="lugar-visita" />

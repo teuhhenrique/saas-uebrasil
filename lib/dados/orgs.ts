@@ -1,5 +1,6 @@
 import 'server-only';
 import { notFound } from 'next/navigation';
+import { cache } from 'react';
 import { exigirUsuario } from '@/lib/auth';
 import { comoUsuario } from '@/lib/db';
 import type { Papel, TipoOrg } from '@/lib/permissoes';
@@ -34,10 +35,11 @@ export async function minhasOrgs(uid: string): Promise<OrgResumo[]> {
   return comoUsuario(uid, async (db) => (await db.query(`${SELECT_ORG} order by o.tipo, o.nome`)).rows);
 }
 
-export async function obterOrg(uid: string, orgId: string): Promise<OrgResumo | null> {
+// cache: o layout e a página pedem a mesma organização na mesma requisição; vai ao banco uma vez só.
+export const obterOrg = cache(async function obterOrg(uid: string, orgId: string): Promise<OrgResumo | null> {
   if (!/^[0-9a-f-]{36}$/.test(orgId)) return null;
   return comoUsuario(uid, async (db) => (await db.query(`${SELECT_ORG} where o.id = $1`, [orgId])).rows[0] ?? null);
-}
+});
 
 export type Membro = { user_id: string; nome: string; email: string | null; papel: Papel; criado_em: Date };
 

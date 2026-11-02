@@ -18,10 +18,12 @@ export async function proxy(request: NextRequest) {
       },
     },
   });
-  await sb.auth.getUser();
+  // Renova o token quando venceu; com o token válido, a conferência é local (sem ir ao Supabase).
+  await sb.auth.getClaims();
   return resposta;
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
+  // Arquivos estáticos, ícones, manifesto e o service worker não precisam de sessão.
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|icone|manifest.webmanifest|sw.js|offline|api/saude|api/despertar).*)'],
 };

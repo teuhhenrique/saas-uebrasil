@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { acaoMudarStatus } from './tarefas/acoes';
+import { ConcluirRapido } from '@/components/tarefas/BotaoStatus';
 import { diaDaSemana, hojeSP, somarDias } from '@/lib/datas';
 import { preCandidatos, territorioDoCandidato } from '@/lib/dados/chapa';
 import { dadosCadeiras } from '@/lib/dados/eleitoral';
@@ -89,19 +89,12 @@ export default async function Hoje({ params }: { params: Promise<{ id: string }>
         ) : (
           <ul>
             {deHoje.map((t) => (
-              <li key={t.id} className="flex items-center gap-3 border-t border-grade py-2">
-                <form action={acaoMudarStatus.bind(null, id, t.id, 'concluida')}>
-                  <button type="submit" aria-label={`Concluir: ${t.titulo}`} className="flex h-11 w-11 items-center justify-center">
-                    <span className="h-6 w-6 rounded-md border-2 border-apagado" />
-                  </button>
-                </form>
-                <div className="min-w-0 flex-1">
-                  <p className="font-medium">{t.titulo}</p>
-                  <p className="text-xs text-apagado">
-                    {t.prazo && t.prazo < hoje ? `Atrasada desde ${dataBR(t.prazo)}` : t.local_nome ? nomeLocal(t.local_nome) : 'Sem lugar definido'}
-                  </p>
-                </div>
-              </li>
+              <ConcluirRapido key={t.id} orgId={id} tarefaId={t.id} titulo={t.titulo}>
+                <p className="font-medium">{t.titulo}</p>
+                <p className="text-xs text-apagado">
+                  {t.prazo && t.prazo < hoje ? `Atrasada desde ${dataBR(t.prazo)}` : t.local_nome ? nomeLocal(t.local_nome) : 'Sem lugar definido'}
+                </p>
+              </ConcluirRapido>
             ))}
           </ul>
         )}

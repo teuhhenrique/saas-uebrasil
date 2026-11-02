@@ -25,7 +25,13 @@ export function configConexao(bruta = process.env.DATABASE_URL ?? process.env.PO
 
 export function pool(): Pool {
   if (!global_.__mcPool) {
-    global_.__mcPool = new Pool({ ...configConexao(), max: Number(process.env.DB_POOL_MAX ?? 5) });
+    // Conexões ficam abertas entre requisições da mesma função (abrir uma com TLS custa ~4 viagens ao banco).
+    global_.__mcPool = new Pool({
+      ...configConexao(),
+      max: Number(process.env.DB_POOL_MAX ?? 10),
+      idleTimeoutMillis: 60_000,
+      keepAlive: true,
+    });
   }
   return global_.__mcPool;
 }
@@ -37,13 +43,11 @@ export type Db = PoolClient;
  * exatamente como o Supabase faz. Assim as políticas de RLS valem para todo o app.
  */
 export async function comoUsuario<T>(userId: string, fn: (db: Db) => Promise<T>): Promise<T> {
+  if (!UUID.test(userId)) throw new Error('Usuário inválido.');
   const db = await pool().connect();
   try {
-    await db.query('begin');
-    await db.query('set local role authenticated');
-    await db.query("select set_config('request.jwt.claims', $1, true)", [
-      JSON.stringify({ sub: userId, role: 'authenticated' }),
-    ]);
+    // Abertura, papel e identidade numa viagem só ao banco (antes eram três).
+    await db.query(inicioTransacao(userId));
     const resultado = await fn(db);
     await db.query('commit');
     return resultado;
@@ -53,6 +57,15 @@ export async function comoUsuario<T>(userId: string, fn: (db: Db) => Promise<T>)
   } finally {
     db.release();
   }
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Comandos que abrem a transação como o usuário. O id já foi validado como UUID, então não há o que escapar. */
+export function inicioTransacao(userId: string) {
+  if (!UUID.test(userId)) throw new Error('Usuário inválido.');
+  const claims = JSON.stringify({ sub: userId.toLowerCase(), role: 'authenticated' });
+  return `begin; set local role authenticated; select set_config('request.jwt.claims', '${claims}', true);`;
 }
 
 /**
