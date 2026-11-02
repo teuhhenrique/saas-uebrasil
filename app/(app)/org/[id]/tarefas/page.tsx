@@ -67,7 +67,7 @@ export default async function PaginaTarefas({
 
       {org.papel === 'equipe' && lugares.secoes.length > 0 && (
         <aside className="h-fit">
-          <FormAcao acao={acaoRegistrarVisita.bind(null, id)} botao="Registrar visita" className="cartao space-y-3">
+          <FormAcao acao={acaoRegistrarVisita.bind(null, id)} offline={{ tipo: 'visita', orgId: id, rotulo: 'Visita' }} botao="Registrar visita" className="cartao space-y-3">
             <h2 className="font-semibold">Registrar visita feita</h2>
             <CampoLugar lugares={{ ...lugares, locais: lugares.locais.filter((l) => lugares.secoes.some((s) => s.local === l.codigo)) }} rotulo="Onde foi" obrigatorio />
             <input type="hidden" name="data" value={hoje} />
@@ -84,7 +84,7 @@ export default async function PaginaTarefas({
         <aside className="h-fit">
           <div className="cartao scroll-mt-4" id="nova">
             <h2 className="font-semibold">Nova tarefa</h2>
-            <FormAcao acao={acaoCriarTarefa.bind(null, id)} botao="Criar tarefa" className="mt-3 space-y-3">
+            <FormAcao acao={acaoCriarTarefa.bind(null, id)} offline={{ tipo: 'tarefa', orgId: id, rotulo: 'Tarefa' }} botao="Criar tarefa" className="mt-3 space-y-3">
               <label className="block">
                 <span className="rotulo">O que fazer</span>
                 <input name="titulo" className="campo" required maxLength={160} placeholder="Ex.: Caminhada no bairro" defaultValue={sp.titulo?.slice(0, 160)} />

@@ -1,7 +1,8 @@
 import type { Tarefa } from '@/lib/dados/tarefas';
 import { dataBR } from '@/lib/formato';
 import { nomeLocal } from '@/lib/nomes';
-import { acaoApagarTarefa, acaoMudarStatus } from '@/app/(app)/org/[id]/tarefas/acoes';
+import { acaoApagarTarefa } from '@/app/(app)/org/[id]/tarefas/acoes';
+import { BotaoStatus } from './BotaoStatus';
 
 const ROT_PRIORIDADE = { baixa: 'Baixa', media: 'Média', alta: 'Alta' };
 const ROT_REC = { nenhuma: '', diaria: 'Todo dia', semanal: 'Toda semana', mensal: 'Todo mês' };
@@ -24,7 +25,7 @@ export function CartaoTarefa({
   const ehMinha = t.responsavel_id === uid;
   const podeMexer = podeGerir || ehMinha || t.criado_por === uid;
   const daChapa = t.org_id !== orgId;
-  const status = (s: string) => acaoMudarStatus.bind(null, orgId, t.id, s);
+  const ids = { orgId, tarefaId: t.id, titulo: t.titulo };
   return (
     <li className={`cartao ${atrasada ? 'border-l-4 border-l-perigo' : ''}`}>
       <div className="flex flex-wrap items-start gap-2">
@@ -50,21 +51,11 @@ export function CartaoTarefa({
       </div>
       {podeMexer && !daChapa && (
         <div className="mt-2 flex flex-wrap gap-2">
-          {t.status === 'a_fazer' && (
-            <form action={status('em_andamento')}>
-              <button className="botao-secundario" type="submit">Começar</button>
-            </form>
-          )}
+          {t.status === 'a_fazer' && <BotaoStatus {...ids} status="em_andamento" rotulo="Começar" okTexto="Tarefa em andamento." />}
           {(t.status === 'a_fazer' || t.status === 'em_andamento') && (
-            <form action={status('concluida')}>
-              <button className="botao" type="submit">Concluir</button>
-            </form>
+            <BotaoStatus {...ids} status="concluida" rotulo="Concluir" okTexto="Tarefa concluída." principal />
           )}
-          {(t.status === 'concluida' || t.status === 'cancelada') && (
-            <form action={status('a_fazer')}>
-              <button className="botao-secundario" type="submit">Reabrir</button>
-            </form>
-          )}
+          {(t.status === 'concluida' || t.status === 'cancelada') && <BotaoStatus {...ids} status="a_fazer" rotulo="Reabrir" okTexto="Tarefa reaberta." />}
           {(podeGerir || t.criado_por === uid) && (
             <form action={acaoApagarTarefa.bind(null, orgId, t.id)}>
               <button className="chip min-h-11" type="submit">Apagar</button>

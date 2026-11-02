@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 export type ItemNav = { href: string; rotulo: string; icone: 'hoje' | 'mapa' | 'chapa' | 'tarefas' | 'mais' };
 
@@ -29,7 +30,11 @@ const ICONES: Record<ItemNav['icone'], React.ReactNode> = {
 };
 
 export function NavOrg({ itens, base }: { itens: ItemNav[]; base: string }) {
-  const atual = usePathname();
+  const caminho = usePathname();
+  // A aba tocada acende na hora, antes de a tela nova chegar do servidor.
+  const [tocado, setTocado] = useState<string | null>(null);
+  useEffect(() => setTocado(null), [caminho]);
+  const atual = tocado ?? caminho;
   const ativo = (href: string) => (href === base ? atual === base : atual.startsWith(href));
   // "Mais" também fica marcado nas telas que moram nele.
   const daMais = ['/agenda', '/cadeiras', '/equipe'].some((p) => atual.startsWith(base + p));
@@ -43,6 +48,7 @@ export function NavOrg({ itens, base }: { itens: ItemNav[]; base: string }) {
             <li key={i.href}>
               <Link
                 href={i.href}
+                onClick={() => setTocado(i.href)}
                 aria-current={marcado(i) ? 'page' : undefined}
                 className={`inline-block border-b-2 px-3 py-2.5 text-sm ${marcado(i) ? 'border-forte font-semibold' : 'border-transparent text-apagado hover:text-tinta'}`}
               >
@@ -54,17 +60,18 @@ export function NavOrg({ itens, base }: { itens: ItemNav[]; base: string }) {
       </nav>
       <nav
         aria-label="Menu principal"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-linha bg-superficie pb-[env(safe-area-inset-bottom)] lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-linha bg-superficie/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
       >
         <ul className="grid" style={{ gridTemplateColumns: `repeat(${itens.length}, minmax(0, 1fr))` }}>
           {itens.map((i) => (
             <li key={i.href}>
               <Link
                 href={i.href}
+                onClick={() => setTocado(i.href)}
                 aria-current={marcado(i) ? 'page' : undefined}
                 className={`flex h-16 flex-col items-center justify-center gap-1 text-[11px] ${marcado(i) ? 'font-bold text-forte' : 'text-apagado'}`}
               >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg width="22" height="22" className={`transition-transform duration-200 ${marcado(i) ? 'scale-110' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   {ICONES[i.icone]}
                 </svg>
                 {i.rotulo}

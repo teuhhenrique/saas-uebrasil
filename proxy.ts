@@ -25,5 +25,5 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Arquivos estáticos, ícones, manifesto e o service worker não precisam de sessão.
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|icone|manifest.webmanifest|sw.js|offline|api/saude).*)'],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|icone|manifest.webmanifest|sw.js|offline|api/saude|api/despertar).*)'],
 };

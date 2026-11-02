@@ -50,6 +50,18 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Toques respondem na hora: sem o atraso de 300 ms de "zoom com dois toques". */
+a,
+button,
+input,
+select,
+textarea,
+label,
+[role='checkbox'] {
+  touch-action: manipulation;
 }
 
 body {
@@ -94,5 +106,149 @@ body {
   }
   .num {
     @apply text-right tabular-nums;
+  }
+}
+
+/* ——— Movimento (estilo Apple, sutil). Tudo desligado com "reduzir movimento". ——— */
+:root {
+  --mola: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.botao,
+.botao-secundario,
+.chip,
+nav a {
+  transition:
+    transform 160ms var(--mola),
+    filter 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+.botao:active:not(:disabled),
+.botao-secundario:active:not(:disabled),
+.chip:active,
+a.cartao:active {
+  transform: scale(0.97);
+}
+a.cartao {
+  transition:
+    transform 200ms var(--mola),
+    border-color 160ms ease;
+}
+
+@keyframes entrar-tela {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.entrar-tela {
+  animation: entrar-tela 260ms var(--mola) both;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+}
+.aparecer {
+  animation: aparecer 220ms var(--mola) both;
+}
+
+@keyframes toast {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+.toast {
+  animation: toast 320ms var(--mola) both;
+}
+
+@keyframes brilho {
+  to {
+    background-position: -200% 0;
+  }
+}
+.esqueleto {
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, var(--grade) 0%, var(--suave) 50%, var(--grade) 100%);
+  background-size: 200% 100%;
+  animation: brilho 1.4s ease-in-out infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.girando {
+  width: 1em;
+  height: 1em;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: girar 0.7s linear infinite;
+}
+
+/* Caixinha de concluir: o visto "desenha" e a caixa pulsa. */
+.caixa {
+  display: flex;
+  height: 1.5rem;
+  width: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.45rem;
+  border: 2px solid var(--apagado);
+  color: transparent;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 300ms var(--mola);
+}
+.caixa svg path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 260ms 60ms var(--mola);
+}
+.caixa-marcada {
+  background: var(--forte);
+  border-color: var(--forte);
+  color: var(--forte-tinta);
+  transform: scale(1.12);
+}
+.caixa-marcada svg path {
+  stroke-dashoffset: 0;
+}
+
+@keyframes recolher {
+  70% {
+    opacity: 0.5;
+    max-height: 5rem;
+  }
+  to {
+    opacity: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+.recolher {
+  overflow: hidden;
+  animation: recolher 420ms 380ms var(--mola) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+  .esqueleto {
+    animation: none;
   }
 }
